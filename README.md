@@ -1,170 +1,228 @@
-<div align="center">
-<h1>RenderCV</h1>
+# CV Generator
 
-_Resume builder for academics and engineers, deployed at [rendercv.com](https://rendercv.com)_
+[English](#english) | [Русский](#русский)
 
-[![test](https://github.com/rendercv/rendercv/actions/workflows/test.yaml/badge.svg?branch=main)](https://github.com/rendercv/rendercv/actions/workflows/test.yaml)
-[![coverage](https://coverage-badge.samuelcolvin.workers.dev/rendercv/rendercv.svg)](https://coverage-badge.samuelcolvin.workers.dev/redirect/rendercv/rendercv)
-[![docs](<https://img.shields.io/badge/docs-mkdocs-rgb(0%2C79%2C144)>)](https://docs.rendercv.com)
-[![pypi-version](<https://img.shields.io/pypi/v/rendercv?label=PyPI%20version&color=rgb(0%2C79%2C144)>)](https://pypi.python.org/pypi/rendercv)
-[![pypi-downloads](<https://img.shields.io/pepy/dt/rendercv?label=PyPI%20downloads&color=rgb(0%2C%2079%2C%20144)>)](https://pypistats.org/packages/rendercv)
+## English
 
-</div>
+A command-line program that builds a CV from a YAML file. It produces PDF, PNG, Markdown,
+and HTML.
 
-Write your CV or resume as YAML, then run RenderCV,
+### Origin
 
-```bash
-rendercv render John_Doe_CV.yaml
+This is a modified copy of [RenderCV](https://github.com/rendercv/rendercv) version 2.8.
+The original was created by Sina Atalay and the project's contributors.
+
+- Original source code: https://github.com/rendercv/rendercv
+- Original documentation: https://docs.rendercv.com
+
+This repository is developed separately and is not an official version of RenderCV. The
+package and the command are still named `rendercv`, as in the original.
+
+### How it works
+
+```
+YAML → data validation → templates → Typst → PDF and PNG
+                                 └→ Markdown → HTML
 ```
 
-and get a PDF with perfect typography.
+1. The program reads the YAML file and validates it. If the data contains an error, it
+   shows exactly where.
+2. The data is inserted into Jinja2 templates according to the selected theme and
+   language.
+3. The templates produce a [Typst](https://typst.app) document and a Markdown file.
+4. Typst creates the PDF and PNG files, and the Markdown is converted to HTML.
 
-With RenderCV, you can:
+### Installation
 
-- Version-control your CV — it's just text.
-- Focus on content — don't worry about the formatting.
-- Get perfect typography — consistent alignment and spacing, handled for you.
+You need [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), and Python 3.12 or
+newer.
 
-A YAML file like this:
+```bash
+git clone https://github.com/kam-ibragimov/cv-generator.git
+cd cv-generator
+uv sync --frozen --all-extras
+```
+
+### Usage
+
+Create a file with a sample CV:
+
+```bash
+uv run --frozen --all-extras rendercv new "John Doe"
+```
+
+Add `--locale russian` for Russian labels and dates, or choose another theme with, for
+example, `--theme harvard`.
+
+Edit `John_Doe_CV.yaml` and build the CV:
+
+```bash
+uv run --frozen --all-extras rendercv render John_Doe_CV.yaml
+```
+
+The result appears in the `rendercv_output` folder. With the `--watch` option, the CV is
+rebuilt every time the file is saved.
+
+### Input file
+
+| Block | What it describes |
+|---|---|
+| `cv` | Content: name, contacts, sections |
+| `design` | Theme, colors, fonts, margins |
+| `locale` | Language of labels and month names |
+| `settings` | Build options |
+
+A short example:
 
 ```yaml
 cv:
   name: John Doe
   location: San Francisco, CA
   email: john.doe@email.com
-  website: https://rendercv.com/
-  social_networks:
-    - network: LinkedIn
-      username: rendercv
-    - network: GitHub
-      username: rendercv
   sections:
-    Welcome to RenderCV:
-      - RenderCV reads a CV written in a YAML file, and generates a PDF with professional typography.
-      - See the [documentation](https://docs.rendercv.com) for more details.
     education:
       - institution: Princeton University
         area: Computer Science
         degree: PhD
-        date:
         start_date: 2018-09
         end_date: 2023-05
-        location: Princeton, NJ
-        summary:
-        highlights:
-          - "Thesis: Efficient Neural Architecture Search for Resource-Constrained Deployment"
-          - "Advisor: Prof. Sanjeev Arora"
-          - NSF Graduate Research Fellowship, Siebel Scholar (Class of 2022)
-    ...
-```
-
-becomes one of these PDFs. Click on the images to preview.
-
-| [![Classic Theme Example of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/examples/classic.png)](https://github.com/rendercv/rendercv/blob/main/examples/John_Doe_ClassicTheme_CV.pdf) | [![Engineeringresumes Theme Example of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/examples/engineeringresumes.png)](https://github.com/rendercv/rendercv/blob/main/examples/John_Doe_EngineeringresumesTheme_CV.pdf) | [![Sb2nov Theme Example of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/examples/sb2nov.png)](https://github.com/rendercv/rendercv/blob/main/examples/John_Doe_Sb2novTheme_CV.pdf) |
-| --- | --- | --- |
-| [![Moderncv Theme Example of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/examples/moderncv.png)](https://github.com/rendercv/rendercv/blob/main/examples/John_Doe_ModerncvTheme_CV.pdf) | [![Engineeringclassic Theme Example of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/examples/engineeringclassic.png)](https://github.com/rendercv/rendercv/blob/main/examples/John_Doe_EngineeringclassicTheme_CV.pdf) | [![Harvard Theme Example of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/examples/harvard.png)](https://github.com/rendercv/rendercv/blob/main/examples/John_Doe_HarvardTheme_CV.pdf) |
-| [![Ink Theme Example of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/examples/ink.png)](https://github.com/rendercv/rendercv/blob/main/examples/John_Doe_InkTheme_CV.pdf) | [![Opal Theme Example of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/examples/opal.png)](https://github.com/rendercv/rendercv/blob/main/examples/John_Doe_OpalTheme_CV.pdf) | [![Ember Theme Example of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/examples/ember.png)](https://github.com/rendercv/rendercv/blob/main/examples/John_Doe_EmberTheme_CV.pdf) |
-
-
-## JSON Schema
-
-RenderCV's JSON Schema lets you fill out the YAML interactively, with autocompletion and inline documentation.
-
-![JSON Schema of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/json_schema.gif)
-
-
-## Extensive Design Options
-
-You have full control over every detail.
-
-```yaml
+    skills:
+      - label: Languages
+        details: Python, C++, SQL
 design:
   theme: classic
-  page:
-    size: us-letter
-    top_margin: 0.7in
-    bottom_margin: 0.7in
-    left_margin: 0.7in
-    right_margin: 0.7in
-    show_footer: true
-    show_top_note: true
-  colors:
-    body: rgb(0, 0, 0)
-    name: rgb(0, 79, 144)
-    headline: rgb(0, 79, 144)
-    connections: rgb(0, 79, 144)
-    section_titles: rgb(0, 79, 144)
-    links: rgb(0, 79, 144)
-    footer: rgb(128, 128, 128)
-    top_note: rgb(128, 128, 128)
-  typography:
-    line_spacing: 0.6em
-    alignment: justified
-    date_and_location_column_alignment: right
-    font_family: Source Sans 3
-  # ...and much more
-```
-
-![Design Options of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/design_options.gif)
-
-> [!TIP]
-> Want to set up a live preview environment like the one shown above? See [how to set up VS Code for RenderCV](https://docs.rendercv.com/user_guide/how_to/set_up_vs_code_for_rendercv).
-
-## Strict Validation
-
-No surprises. If something's wrong, you'll know exactly what and where. If it's valid, you get a perfect PDF.
-
-![Strict Validation Feature of RenderCV](https://raw.githubusercontent.com/rendercv/rendercv/main/docs/assets/images/validation.gif)
-
-
-## Any Language
-
-Fill out the locale field for your language.
-
-```yaml
 locale:
   language: english
-  last_updated: Last updated in
-  month: month
-  months: months
-  year: year
-  years: years
-  present: present
-  month_abbreviations:
-    - Jan
-    - Feb
-    - Mar
-  ...
 ```
 
-## AI Agent Skill
+Built-in themes: `classic`, `ember`, `engineeringclassic`, `engineeringresumes`,
+`harvard`, `ink`, `moderncv`, `opal`, `sb2nov`. Sample YAML and PDF files for each theme
+are in the [examples](examples) folder.
 
-Let AI coding agents create and edit your CV. Install the RenderCV skill:
+### Tests
 
 ```bash
-npx skills add rendercv/rendercv-skill
+uv run --frozen --all-extras pytest
 ```
 
-Works with any AI agent that supports the [skills standard](https://skills.sh). The skill is [auto-generated](https://github.com/rendercv/rendercv/blob/main/scripts/rendercv_skill/generate.py) from RenderCV's source code and [evaluated](https://github.com/rendercv/rendercv/tree/main/scripts/rendercv_skill/evals) with promptfoo against RenderCV's own Pydantic validation pipeline. See the [documentation](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) for details.
+### License
 
-## Get Started
+The project is distributed under the MIT License, like the original. Copyright in the
+original RenderCV code belongs to its authors, see [LICENSE](LICENSE).
 
-Install RenderCV (Requires Python 3.12+):
+The repository also includes the
+[typst-fontawesome](https://github.com/duskmoon314/typst-fontawesome) 0.6.0 package by
+duskmoon314 (Campbell He), [MIT License](src/rendercv/renderer/typst_fontawesome/LICENSE).
+
+---
+
+## Русский
+
+Консольная программа, которая собирает резюме из YAML-файла. На выходе получаются PDF,
+PNG, Markdown и HTML.
+
+### Происхождение
+
+Это модифицируемая копия проекта [RenderCV](https://github.com/rendercv/rendercv)
+версии 2.8. Автор оригинала — Sina Atalay и участники проекта.
+
+- Исходный код оригинала: https://github.com/rendercv/rendercv
+- Документация оригинала: https://docs.rendercv.com
+
+Этот репозиторий развивается отдельно и не является официальной версией RenderCV.
+Пакет и команда пока называются `rendercv`, как в оригинале.
+
+### Как это работает
 
 ```
-pip install "rendercv[full]"
+YAML → проверка данных → шаблоны → Typst → PDF и PNG
+                               └→ Markdown → HTML
 ```
 
-Create a new CV yaml file:
+1. Программа читает YAML-файл и проверяет его. Если в данных есть ошибка, она
+   показывает, где именно.
+2. Данные подставляются в шаблоны Jinja2 с учётом выбранной темы и языка.
+3. Из шаблонов получаются документ [Typst](https://typst.app) и файл Markdown.
+4. Typst создаёт PDF и PNG, а Markdown преобразуется в HTML.
 
-```
-rendercv new "John Doe"
+### Установка
+
+Нужны [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/) и Python 3.12 или
+новее.
+
+```bash
+git clone https://github.com/kam-ibragimov/cv-generator.git
+cd cv-generator
+uv sync --frozen --all-extras
 ```
 
-Edit the YAML, then render:
+### Использование
 
-```
-rendercv render "John_Doe_CV.yaml"
+Создать файл с примером резюме:
+
+```bash
+uv run --frozen --all-extras rendercv new "John Doe"
 ```
 
-For more details, see the [user guide](https://docs.rendercv.com/user_guide/).
+Для русских подписей и дат добавьте `--locale russian`, для другой темы — например,
+`--theme harvard`.
+
+Отредактировать `John_Doe_CV.yaml` и собрать резюме:
+
+```bash
+uv run --frozen --all-extras rendercv render John_Doe_CV.yaml
+```
+
+Результат появится в папке `rendercv_output`. С параметром `--watch` резюме будет
+пересобираться при каждом сохранении файла.
+
+### Входной файл
+
+| Блок | Что описывает |
+|---|---|
+| `cv` | Содержание: имя, контакты, разделы |
+| `design` | Тема, цвета, шрифты, отступы |
+| `locale` | Язык подписей и названий месяцев |
+| `settings` | Параметры сборки |
+
+Короткий пример:
+
+```yaml
+cv:
+  name: John Doe
+  location: San Francisco, CA
+  email: john.doe@email.com
+  sections:
+    education:
+      - institution: Princeton University
+        area: Computer Science
+        degree: PhD
+        start_date: 2018-09
+        end_date: 2023-05
+    skills:
+      - label: Languages
+        details: Python, C++, SQL
+design:
+  theme: classic
+locale:
+  language: english
+```
+
+Встроенные темы: `classic`, `ember`, `engineeringclassic`, `engineeringresumes`,
+`harvard`, `ink`, `moderncv`, `opal`, `sb2nov`. Примеры YAML и PDF для каждой лежат в
+папке [examples](examples).
+
+### Тесты
+
+```bash
+uv run --frozen --all-extras pytest
+```
+
+### Лицензия
+
+Проект распространяется по лицензии MIT, как и оригинал. Авторские права на исходный код
+RenderCV принадлежат его авторам, см. [LICENSE](LICENSE).
+
+В репозиторий также включён пакет
+[typst-fontawesome](https://github.com/duskmoon314/typst-fontawesome) 0.6.0, автор —
+duskmoon314 (Campbell He), [лицензия MIT](src/rendercv/renderer/typst_fontawesome/LICENSE).
