@@ -26,17 +26,10 @@ def test_available_locales():
     assert len(available_locales) == expected_locale_count
 
 
-@pytest.mark.parametrize(
-    "language",
-    [
-        "arabic",
-        "hebrew",
-        "persian",
-    ],
-)
-def test_locale_adapter_rtl_languages(language: str):
+@pytest.mark.parametrize("language", available_locales)
+def test_built_in_locales_are_left_to_right(language: str):
     locale = locale_adapter.validate_python({"language": language})
-    assert locale.is_rtl is True
+    assert locale.is_rtl is False
 
 
 @pytest.mark.parametrize("language", available_locales)
@@ -50,9 +43,7 @@ def test_flag_emoji_defined_for_all_locales(language: str):
     ("language", "expected"),
     [
         ("english", "\U0001f1ec\U0001f1e7"),  # 🇬🇧
-        ("arabic", "\U0001f1f8\U0001f1e6"),  # 🇸🇦
-        ("french", "\U0001f1eb\U0001f1f7"),  # 🇫🇷
-        ("japanese", "\U0001f1ef\U0001f1f5"),  # 🇯🇵
+        ("russian", "\U0001f1f7\U0001f1fa"),  # 🇷🇺
     ],
 )
 def test_flag_emoji_values(language: str, expected: str):
@@ -84,7 +75,7 @@ def test_all_locales_override_all_fields(yaml_file: Path):
     Why:
         Missing fields silently fall back to English defaults, which is
         incorrect for non-English locales (e.g., English "in" appearing in
-        Arabic text). This test catches omissions early.
+        Russian text). This test catches omissions early.
     """
     locale_data = read_yaml(yaml_file)["locale"]
 

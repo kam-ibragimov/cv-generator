@@ -140,7 +140,7 @@ def render_entry_templates[EntryType: Entry](
 
     # Expand locale phrases into templates by replacing phrase placeholders
     # (e.g., DEGREE_WITH_AREA) with their locale-specific template text
-    # (e.g., "DEGREE in AREA" for English, "DEGREE en AREA" for French).
+    # (e.g., "DEGREE in AREA" for English, "DEGREE в AREA" for Russian).
     # The sub-placeholders (DEGREE, AREA) remain as normal placeholders for the
     # rest of the pipeline to handle, preserving identical behavior for English.
     for phrase_name, phrase_template in locale.phrases.model_dump().items():

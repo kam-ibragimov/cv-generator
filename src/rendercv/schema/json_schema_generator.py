@@ -1,5 +1,6 @@
 import json
 import pathlib
+from typing import Any
 
 import pydantic
 import pydantic_core
@@ -35,6 +36,13 @@ def generate_json_schema() -> dict:
             )
             json_schema["$schema"] = "http://json-schema.org/draft-07/schema#"
             return json_schema
+
+        def encode_default(self, dft: Any) -> Any:
+            # Pydantic can't encode `WindowsPath` defaults and drops them, so paths
+            # are written the same way on every platform:
+            if isinstance(dft, pathlib.PurePath):
+                return dft.as_posix()
+            return super().encode_default(dft)
 
     return RenderCVModel.model_json_schema(schema_generator=RenderCVSchemaGenerator)
 

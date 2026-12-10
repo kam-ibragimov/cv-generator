@@ -1,0 +1,13 @@
+# Packages needed to change the code: tests, linter, and type checker.
+-r requirements.txt
+
+execnet==2.1.2
+hypothesis==6.151.9
+iniconfig==2.3.0
+packaging==26.0
+pluggy==1.6.0
+pytest-xdist==3.8.0
+pytest==9.0.2
+ruff==0.15.7
+sortedcontainers==2.4.0
+ty==0.0.24

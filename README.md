@@ -18,6 +18,14 @@ The original was created by Sina Atalay and the project's contributors.
 This repository is developed separately and is not an official version of RenderCV. The
 package and the command are still named `rendercv`, as in the original.
 
+Differences from the original:
+
+- only English and Russian are built in;
+- `build.bat` and `build.sh` build all CVs in one run;
+- packages are installed with `pip` instead of `uv`;
+- the check for new RenderCV versions is removed;
+- the documentation site, Docker files, and release tooling are removed.
+
 ### How it works
 
 ```
@@ -34,34 +42,49 @@ YAML → data validation → templates → Typst → PDF and PNG
 
 ### Installation
 
-You need [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), and Python 3.12 or
-newer.
+You need Python 3.12 or newer. Download the project with [Git](https://git-scm.com) or as a
+ZIP archive from GitHub:
 
 ```bash
 git clone https://github.com/kam-ibragimov/cv-generator.git
-cd cv-generator
-uv sync --frozen --all-extras
 ```
+
+Nothing else has to be installed by hand: the first build creates a virtual environment in
+`.venv` and installs the packages from `requirements.txt` into it. This requires an internet
+connection and about 200 MB of disk space.
 
 ### Usage
 
-Create a file with a sample CV:
+1. Copy a YAML file from the [examples](examples) folder to `my_cv` and edit it. There can
+   be several files, for example `cv_en.yaml` and `cv_ru.yaml`.
+2. Run the build:
+   - Windows: double-click `build.bat`;
+   - Linux: run `./build.sh`.
+3. Find the PDF and Markdown files in `my_cv/output`, in a separate folder for each YAML
+   file. The `.typ` file next to them is the source of the PDF.
 
-```bash
-uv run --frozen --all-extras rendercv new "John Doe"
+Files in `my_cv` are ignored by Git, so personal data does not end up in the repository.
+Keep your own backup of them.
+
+For Russian labels and dates, set the language in the YAML file:
+
+```yaml
+locale:
+  language: russian
 ```
 
-Add `--locale russian` for Russian labels and dates, or choose another theme with, for
-example, `--theme harvard`.
-
-Edit `John_Doe_CV.yaml` and build the CV:
+The original commands are also available. They can produce PNG and HTML as well. Skip the
+first and third lines if you have already run the build:
 
 ```bash
-uv run --frozen --all-extras rendercv render John_Doe_CV.yaml
+python -m venv .venv
+.venv\Scripts\activate           # Linux: source .venv/bin/activate
+pip install -r requirements.txt
+rendercv new "John Doe"
+rendercv render John_Doe_CV.yaml
 ```
 
-The result appears in the `rendercv_output` folder. With the `--watch` option, the CV is
-rebuilt every time the file is saved.
+With the `--watch` option, `render` rebuilds the CV every time the file is saved.
 
 ### Input file
 
@@ -102,7 +125,8 @@ are in the [examples](examples) folder.
 ### Tests
 
 ```bash
-uv run --frozen --all-extras pytest
+pip install -r requirements-dev.txt
+pytest
 ```
 
 ### License
@@ -132,6 +156,14 @@ PNG, Markdown и HTML.
 Этот репозиторий развивается отдельно и не является официальной версией RenderCV.
 Пакет и команда пока называются `rendercv`, как в оригинале.
 
+Отличия от оригинала:
+
+- встроены только английский и русский языки;
+- `build.bat` и `build.sh` собирают все резюме за один запуск;
+- пакеты ставятся через `pip`, а не через `uv`;
+- убрана проверка новых версий RenderCV;
+- удалены сайт документации, файлы Docker и инструменты выпуска версий.
+
 ### Как это работает
 
 ```
@@ -147,34 +179,49 @@ YAML → проверка данных → шаблоны → Typst → PDF и P
 
 ### Установка
 
-Нужны [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/) и Python 3.12 или
-новее.
+Нужен Python 3.12 или новее. Скачайте проект через [Git](https://git-scm.com) или
+ZIP-архивом с GitHub:
 
 ```bash
 git clone https://github.com/kam-ibragimov/cv-generator.git
-cd cv-generator
-uv sync --frozen --all-extras
 ```
+
+Больше ничего ставить вручную не нужно: при первой сборке создаётся виртуальное окружение
+`.venv`, и в него устанавливаются пакеты из `requirements.txt`. Для этого нужны интернет и
+около 200 МБ на диске.
 
 ### Использование
 
-Создать файл с примером резюме:
+1. Скопируйте YAML-файл из папки [examples](examples) в `my_cv` и отредактируйте его.
+   Файлов может быть несколько, например `cv_en.yaml` и `cv_ru.yaml`.
+2. Запустите сборку:
+   - Windows: двойной щелчок по `build.bat`;
+   - Linux: команда `./build.sh`.
+3. Готовые PDF и Markdown появятся в `my_cv/output`, для каждого YAML-файла в своей папке.
+   Файл `.typ` рядом с ними — исходник PDF.
 
-```bash
-uv run --frozen --all-extras rendercv new "John Doe"
+Файлы из `my_cv` не попадают в Git, поэтому личные данные не окажутся в репозитории.
+Резервную копию храните отдельно.
+
+Для русских подписей и дат укажите язык в YAML-файле:
+
+```yaml
+locale:
+  language: russian
 ```
 
-Для русских подписей и дат добавьте `--locale russian`, для другой темы — например,
-`--theme harvard`.
-
-Отредактировать `John_Doe_CV.yaml` и собрать резюме:
+Команды оригинала тоже работают. Они умеют создавать ещё PNG и HTML. Если сборка уже
+запускалась, первую и третью строки пропустите:
 
 ```bash
-uv run --frozen --all-extras rendercv render John_Doe_CV.yaml
+python -m venv .venv
+.venv\Scripts\activate           # Linux: source .venv/bin/activate
+pip install -r requirements.txt
+rendercv new "John Doe"
+rendercv render John_Doe_CV.yaml
 ```
 
-Результат появится в папке `rendercv_output`. С параметром `--watch` резюме будет
-пересобираться при каждом сохранении файла.
+С параметром `--watch` команда `render` пересобирает резюме при каждом сохранении файла.
 
 ### Входной файл
 
@@ -215,7 +262,8 @@ locale:
 ### Тесты
 
 ```bash
-uv run --frozen --all-extras pytest
+pip install -r requirements-dev.txt
+pytest
 ```
 
 ### Лицензия

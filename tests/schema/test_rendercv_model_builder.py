@@ -45,7 +45,7 @@ class TestBuildRendercvDictionary:
         ("overlay_key", "overlay_content"),
         [
             ("design", {"design": {"theme": "engineeringresumes"}}),
-            ("locale", {"locale": {"language": "turkish"}}),
+            ("locale", {"locale": {"language": "russian"}}),
             (
                 "settings",
                 {"settings": {"render_command": {"pdf_path": "custom.pdf"}}},
@@ -78,11 +78,11 @@ class TestBuildRendercvDictionary:
     def test_locale_overlay_replaces_original(self, minimal_input_dict):
         main_input = {**minimal_input_dict, "locale": {"language": "english"}}
         main_yaml = dictionary_to_yaml(main_input)
-        locale_yaml = dictionary_to_yaml({"locale": {"language": "turkish"}})
+        locale_yaml = dictionary_to_yaml({"locale": {"language": "russian"}})
 
         result, _ = build_rendercv_dictionary(main_yaml, locale_yaml_file=locale_yaml)
 
-        assert result["locale"]["language"] == "turkish"
+        assert result["locale"]["language"] == "russian"
 
     def test_all_overlays_simultaneously(self, minimal_input_dict):
         main_input = {
@@ -91,7 +91,7 @@ class TestBuildRendercvDictionary:
             "settings": {"render_command": {"pdf_path": "original.pdf"}},
         }
         design_overlay = {"design": {"theme": "sb2nov"}}
-        locale_overlay = {"locale": {"language": "turkish"}}
+        locale_overlay = {"locale": {"language": "russian"}}
 
         main_yaml = dictionary_to_yaml(main_input)
         design_yaml = dictionary_to_yaml(design_overlay)
@@ -105,7 +105,7 @@ class TestBuildRendercvDictionary:
 
         assert result["cv"]["name"] == "John Doe"
         assert result["design"]["theme"] == "sb2nov"
-        assert result["locale"]["language"] == "turkish"
+        assert result["locale"]["language"] == "russian"
 
     def test_settings_overlay_with_design_overlay(self, minimal_input_dict):
         main_yaml = dictionary_to_yaml(minimal_input_dict)
@@ -218,7 +218,7 @@ class TestBuildRendercvDictionary:
 
     def test_combined_overlays_and_render_overrides(self, minimal_input_dict):
         main_yaml = dictionary_to_yaml(minimal_input_dict)
-        locale_yaml = dictionary_to_yaml({"locale": {"language": "turkish"}})
+        locale_yaml = dictionary_to_yaml({"locale": {"language": "russian"}})
 
         result, _ = build_rendercv_dictionary(
             main_yaml,
@@ -227,7 +227,7 @@ class TestBuildRendercvDictionary:
             dont_generate_png=True,
         )
 
-        assert result["locale"]["language"] == "turkish"
+        assert result["locale"]["language"] == "russian"
         assert result["settings"]["render_command"]["pdf_path"] == "custom.pdf"
         assert result["settings"]["render_command"]["dont_generate_png"] is True
 
@@ -295,10 +295,10 @@ class TestBuildRendercvDictionary:
         result, _ = build_rendercv_dictionary(
             main_yaml,
             locale_yaml_file=locale_yaml,
-            overrides={"locale.language": "turkish"},
+            overrides={"locale.language": "russian"},
         )
 
-        assert result["locale"]["language"] == "turkish"
+        assert result["locale"]["language"] == "russian"
 
     def test_overrides_with_nested_paths(self, minimal_input_dict):
         input_dict = {
@@ -333,7 +333,7 @@ class TestBuildRendercvDictionary:
             (
                 "locale",
                 {"locale": {"language": "english"}},
-                {"locale": {"language": "turkish"}},
+                {"locale": {"language": "russian"}},
             ),
             (
                 "settings",
@@ -507,7 +507,7 @@ class TestBuildRendercvModel:
     def test_with_single_overlay(self, minimal_input_dict, overlay_key):
         overlay_content = {
             "design": {"design": {"theme": "sb2nov"}},
-            "locale": {"locale": {"language": "turkish"}},
+            "locale": {"locale": {"language": "russian"}},
             "settings": {"settings": {"render_command": {"pdf_path": "custom.pdf"}}},
         }[overlay_key]
 
@@ -527,7 +527,7 @@ class TestBuildRendercvModel:
         }
         main_yaml = dictionary_to_yaml(main_input)
         design_yaml = dictionary_to_yaml({"design": {"theme": "sb2nov"}})
-        locale_yaml = dictionary_to_yaml({"locale": {"language": "turkish"}})
+        locale_yaml = dictionary_to_yaml({"locale": {"language": "russian"}})
 
         _, model = build_rendercv_dictionary_and_model(
             main_yaml,
@@ -567,7 +567,7 @@ class TestBuildRendercvModel:
 
     def test_combined_overlays_and_overrides(self, minimal_input_dict):
         main_yaml = dictionary_to_yaml(minimal_input_dict)
-        locale_yaml = dictionary_to_yaml({"locale": {"language": "turkish"}})
+        locale_yaml = dictionary_to_yaml({"locale": {"language": "russian"}})
 
         _, model = build_rendercv_dictionary_and_model(
             main_yaml,
@@ -678,7 +678,7 @@ class TestBuildRendercvModel:
     def test_locale_overlay_merges_into_dictionary_and_model(self, minimal_input_dict):
         main_input = {**minimal_input_dict, "locale": {"language": "english"}}
         main_yaml = dictionary_to_yaml(main_input)
-        locale_yaml = dictionary_to_yaml({"locale": {"language": "turkish"}})
+        locale_yaml = dictionary_to_yaml({"locale": {"language": "russian"}})
 
         dictionary, model = build_rendercv_dictionary_and_model(
             main_yaml,
@@ -686,17 +686,17 @@ class TestBuildRendercvModel:
         )
 
         # Overlay content should be merged directly into dictionary
-        assert dictionary["locale"]["language"] == "turkish"
+        assert dictionary["locale"]["language"] == "russian"
         # No file path should be stored in settings.render_command
         assert "locale" not in dictionary["settings"]["render_command"]
         # Model should reflect the overlay
-        assert model.locale.language == "turkish"
+        assert model.locale.language == "russian"
 
     def test_both_design_and_locale_overlays(self, minimal_input_dict):
         main_input = {**minimal_input_dict, "locale": {"language": "english"}}
         main_yaml = dictionary_to_yaml(main_input)
         design_yaml = dictionary_to_yaml({"design": {"theme": "engineeringresumes"}})
-        locale_yaml = dictionary_to_yaml({"locale": {"language": "turkish"}})
+        locale_yaml = dictionary_to_yaml({"locale": {"language": "russian"}})
 
         dictionary, model = build_rendercv_dictionary_and_model(
             main_yaml,
@@ -705,9 +705,9 @@ class TestBuildRendercvModel:
         )
 
         assert dictionary["design"]["theme"] == "engineeringresumes"
-        assert dictionary["locale"]["language"] == "turkish"
+        assert dictionary["locale"]["language"] == "russian"
         assert model.design.theme == "engineeringresumes"
-        assert model.locale.language == "turkish"
+        assert model.locale.language == "russian"
 
     def test_design_overlay_independent_of_locale_overlay(self, minimal_input_dict):
         """Design and locale overlays should merge independently."""
@@ -738,8 +738,8 @@ class TestBuildRendercvModel:
             (
                 "locale",
                 {"language": "english"},
-                {"language": "turkish"},
-                lambda m: m.locale.language == "turkish",
+                {"language": "russian"},
+                lambda m: m.locale.language == "russian",
             ),
         ],
     )

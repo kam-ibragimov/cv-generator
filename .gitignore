@@ -70,7 +70,6 @@ instance/
 .scrapy
 
 # Sphinx documentation
-docs/_build/
 
 # PyBuilder
 .pybuilder/
@@ -138,9 +137,6 @@ venv.bak/
 # Rope project settings
 .ropeproject
 
-# mkdocs documentation
-/site
-
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -191,14 +187,6 @@ bin/
 # Coverage:
 coverage.md
 
-# MkDocs Material:
-mkdocs-material/
-
-# ATS proof generated artifacts (reproducible via scripts/ats_proof/run_all.py):
-scripts/ats_proof/rendered/
-scripts/ats_proof/results/
-scripts/ats_proof/analysis/
-
 # IDE settings
 .idea/
 
@@ -208,3 +196,7 @@ examples/output_Opal/
 # Personal task notes
 /tasks/*
 !/tasks/.gitkeep
+
+# Personal CVs
+/my_cv/*
+!/my_cv/.gitkeep

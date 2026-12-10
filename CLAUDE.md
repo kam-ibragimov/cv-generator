@@ -2,9 +2,15 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## What is RenderCV?
+## What is this project?
 
-RenderCV is a resume/CV builder for academics and engineers. Users write CVs in YAML, and RenderCV produces PDFs with professional typography. It supports multiple themes (classic, moderncv, sb2nov, engineeringresumes, engineeringclassic) and custom themes. Deployed at rendercv.com as a web app.
+A personal fork of [RenderCV](https://github.com/rendercv/rendercv) 2.8, a CV builder: users write CVs in YAML and get a PDF and Markdown. The package and the command are still named `rendercv`.
+
+- For personal use, developed occasionally. Keep the tooling simple: no CI, Docker, or docs site.
+- Built-in languages are English and Russian only.
+- `README.md` has an English and a Russian version. Update both.
+- Keep all `LICENSE` files and the attribution to the original project.
+- `my_cv/` (personal CVs) and `tasks/` (plans and notes, in Russian) are ignored by Git. Never put personal data from them into tracked files.
 
 ## Core Pipeline
 
@@ -21,25 +27,29 @@ Markdown in YAML fields is converted to Typst syntax via the `markdown` library 
 
 ## Commands
 
+Use the Python from `.venv`: activate it, or call `.venv/Scripts/python` (Windows) or `.venv/bin/python` (Linux).
+
 ```bash
-just sync              # Install dependencies
-just test              # Run tests (parallel via pytest-xdist)
-just check             # Lint (ruff) + type-check (ty) + pre-commit hooks
-just format            # Format (black + ruff)
-just update-testdata   # Regenerate reference files for tests
-just test-coverage     # Run tests with coverage report
-just update-schema     # Regenerate JSON schema
-just update-examples   # Update example output files
+python -m pip install -r requirements-dev.txt   # Install dependencies
+python -m pytest                                # Run tests in parallel
+python -m pytest --update-testdata              # Regenerate test reference files
+python -m ruff check src tests scripts          # Lint
+python -m ruff format src tests scripts         # Format
+python -m ty check src tests                    # Type-check
+python scripts/update_schema.py                 # Regenerate schema.json
+python scripts/update_examples.py               # Regenerate examples/
 ```
+
+`build.bat` (Windows) and `build.sh` (Linux) build every `my_cv/*.yaml` into `my_cv/output/<file name>/`. They create `.venv` and install `requirements.txt` when needed. Keep their behavior the same.
 
 Run a single test:
 ```bash
-uv run --frozen --all-extras pytest tests/renderer/templater/test_date.py -x
+python -m pytest tests/renderer/templater/test_date.py -x
 ```
 
 Run tests matching a keyword:
 ```bash
-uv run --frozen --all-extras pytest -k "test_markdown_to_typst" -x
+python -m pytest -k "test_markdown_to_typst" -x
 ```
 
 ## Source Layout
@@ -71,7 +81,7 @@ src/rendercv/
 
 Tests mirror the source structure: `src/rendercv/renderer/templater/date.py` → `tests/renderer/templater/test_date.py`.
 
-**Reference file testing**: Renderer tests compare generated output against reference files in test data directories. Use `just update-testdata` to regenerate references when output intentionally changes.
+**Reference file testing**: Renderer tests compare generated output against reference files in test data directories. Use `pytest --update-testdata` to regenerate references when output intentionally changes, and check the new files before keeping them.
 
 **Key fixtures** (in `tests/renderer/conftest.py`):
 - `minimal_rendercv_model` / `full_rendercv_model` — pre-built models for testing
@@ -83,5 +93,21 @@ Tests mirror the source structure: `src/rendercv/renderer/templater/date.py` →
 - **Strict typing**: Every function, variable, and class attribute must have type annotations.
 - **Python 3.12+ syntax**: Use `type` statements for aliases, `X | Y` unions, `X | None` for optionals.
 - **Docstrings**: Google-style with Why/Args/Returns/Raises sections.
-- **`just check` must show zero errors** before committing.
-- Use `uv`, never `pip` or `python` directly.
+- **`ruff check`, `ruff format --check`, `ty check`, and `pytest` must pass** before a change is done. Use `# ty: ignore[error-code]` or `# NOQA: error-code` only when there is no alternative.
+- **Dependencies**: plain `venv` and `pip`, no `uv`. `requirements.txt` pins everything needed to build CVs, including indirect dependencies, and `requirements-dev.txt` adds the development tools. A new direct dependency also goes to `pyproject.toml`.
+
+## Test Conventions
+
+- Test names include the name of the tested function or class: `test_clean_url`, or a `TestCleanUrl` class when there are several tests.
+- Name tests by expected behavior (`test_returns_none_for_incomplete_data`), not by input.
+- Use `@pytest.mark.parametrize` for variations, and put shared fixtures in the closest `conftest.py`.
+- Prefer real behavior over mocking.
+
+## Common Changes
+
+- **Theme**: add a YAML file to `schema/models/design/other_themes/`. Then regenerate `schema.json`, `examples/`, and test references.
+- **Language**: add a YAML file to `schema/models/locale/other_locales/` and its codes to `language_iso_639_1` and `flag_emoji` in `english_locale.py`. Then regenerate `schema.json`.
+- **Social network**: edit `schema/models/cv/social_network.py` and `fontawesome_icons` in `renderer/templater/connections.py`. Then regenerate `schema.json`.
+- **Any model field**: regenerate `schema.json`.
+
+`renderer/typst_fontawesome/` is a third-party package (version 0.6.0) stored in the repository. Don't edit it.

@@ -29,7 +29,7 @@ from rendercv.schema.models.design.classic_theme import (
     PublicationEntryTemplate,
     Templates,
 )
-from rendercv.schema.models.locale.english_locale import EnglishLocale
+from rendercv.schema.models.locale.english_locale import EnglishLocale, Phrases
 from rendercv.schema.models.locale.locale import locale_adapter
 
 
@@ -296,13 +296,13 @@ class TestRenderEntryTemplates:
 
     def test_substitutes_non_english_locale_phrase(self):
         entry = EducationEntry(
-            institution="Sorbonne",
-            area="Informatique",
-            degree="Licence",
+            institution="МГУ",
+            area="Информатика",
+            degree="Бакалавр",
             date="2024-05",
         )
 
-        french_locale = locale_adapter.validate_python({"language": "french"})
+        russian_locale = locale_adapter.validate_python({"language": "russian"})
         templates_with_phrase = Templates(
             education_entry=EducationEntryTemplate(
                 main_column="**INSTITUTION**, DEGREE_WITH_AREA\nSUMMARY\nHIGHLIGHTS",
@@ -313,12 +313,12 @@ class TestRenderEntryTemplates:
         entry = render_entry_templates(
             entry,
             templates=templates_with_phrase,
-            locale=french_locale,
+            locale=russian_locale,
             show_time_span=False,
             current_date=Date(2024, 1, 1),
         )
 
-        assert "Licence en Informatique" in entry.main_column  # ty: ignore[unresolved-attribute]
+        assert "Бакалавр в Информатика" in entry.main_column  # ty: ignore[unresolved-attribute]
 
     def test_substitutes_locale_phrase_with_reversed_word_order(self):
         entry = EducationEntry(
@@ -328,7 +328,7 @@ class TestRenderEntryTemplates:
             date="2024-05",
         )
 
-        japanese_locale = locale_adapter.validate_python({"language": "japanese"})
+        reversed_locale = EnglishLocale(phrases=Phrases(degree_with_area="AREA DEGREE"))
         templates_with_phrase = Templates(
             education_entry=EducationEntryTemplate(
                 main_column="**INSTITUTION**, DEGREE_WITH_AREA\nSUMMARY\nHIGHLIGHTS",
@@ -339,7 +339,7 @@ class TestRenderEntryTemplates:
         entry = render_entry_templates(
             entry,
             templates=templates_with_phrase,
-            locale=japanese_locale,
+            locale=reversed_locale,
             show_time_span=False,
             current_date=Date(2024, 1, 1),
         )
@@ -770,7 +770,7 @@ class TestRemoveConnectorsOfMissingPlaceholders:
             ("DEGREE in AREA", set(), "DEGREE in AREA"),
             # Connector "in" removed when left placeholder missing
             ("DEGREE in AREA", {"DEGREE"}, "DEGREE  AREA"),
-            # Connector "en" removed (French)
+            # Connector "en" removed
             ("DEGREE en AREA", {"DEGREE"}, "DEGREE  AREA"),
             # Connector "in" removed when right placeholder missing
             ("DEGREE in AREA", {"AREA"}, "DEGREE  AREA"),
@@ -790,7 +790,7 @@ class TestRemoveConnectorsOfMissingPlaceholders:
             ),
             # No connector between placeholders separated by punctuation only
             ("NAME, LOCATION", {"LOCATION"}, "NAME, LOCATION"),
-            # Hindi connector removed
+            # Non-Latin connector removed
             ("AREA \u092e\u0947\u0902 DEGREE", {"DEGREE"}, "AREA  DEGREE"),
             # Both sides missing — connector removed
             ("DEGREE in AREA", {"DEGREE", "AREA"}, "DEGREE  AREA"),
@@ -852,10 +852,10 @@ class TestRenderEntryTemplatesWithMissingDegree:
         assert "Computer Science" in main
         assert " in " not in main
 
-    def test_no_connector_word_in_french_when_degree_is_none(self):
+    def test_no_connector_word_in_russian_when_degree_is_none(self):
         entry = EducationEntry(
-            institution="Sorbonne",
-            area="Informatique",
+            institution="МГУ",
+            area="Информатика",
             date="2024-05",
         )
 
@@ -869,14 +869,14 @@ class TestRenderEntryTemplatesWithMissingDegree:
                     degree_column=None,
                 )
             ),
-            locale=locale_adapter.validate_python({"language": "french"}),
+            locale=locale_adapter.validate_python({"language": "russian"}),
             show_time_span=False,
             current_date=Date(2024, 1, 1),
         )
 
         main = entry.main_column  # ty: ignore[unresolved-attribute]
-        assert "Informatique" in main
-        assert " en " not in main
+        assert "Информатика" in main
+        assert " в " not in main
 
     def test_no_connector_word_when_area_is_empty(self):
         entry = EducationEntry(

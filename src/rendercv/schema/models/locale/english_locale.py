@@ -110,29 +110,8 @@ class EnglishLocale(BaseModelWithoutExtraKeys):
             Two-letter ISO 639-1 language code for Typst and HTML.
         """
         return {
-            "danish": "da",
-            "dutch": "nl",
             "english": "en",
-            "french": "fr",
-            "german": "de",
-            "hindi": "hi",
-            "italian": "it",
-            "indonesian": "id",
-            "japanese": "ja",
-            "korean": "ko",
-            "indonesia": "id",
-            "mandarin_chinese": "zh",
-            "norwegian_bokmål": "nb",
-            "norwegian_nynorsk": "nn",
-            "portuguese": "pt",
             "russian": "ru",
-            "spanish": "es",
-            "turkish": "tr",
-            "arabic": "ar",
-            "hebrew": "he",
-            "persian": "fa",
-            "vietnamese": "vi",
-            "hungarian": "hu",
         }[self.language]
 
     @functools.cached_property
@@ -148,28 +127,8 @@ class EnglishLocale(BaseModelWithoutExtraKeys):
             Flag emoji string (e.g., "🇬🇧" for English).
         """
         country = {
-            "arabic": "SA",
-            "danish": "DK",
-            "dutch": "NL",
             "english": "GB",
-            "french": "FR",
-            "german": "DE",
-            "hebrew": "IL",
-            "hindi": "IN",
-            "hungarian": "HU",
-            "indonesian": "ID",
-            "italian": "IT",
-            "japanese": "JP",
-            "korean": "KR",
-            "mandarin_chinese": "CN",
-            "norwegian_bokmål": "NO",
-            "norwegian_nynorsk": "NO",
-            "persian": "IR",
-            "portuguese": "PT",
             "russian": "RU",
-            "spanish": "ES",
-            "turkish": "TR",
-            "vietnamese": "VN",
         }[self.language]
         return "".join(chr(0x1F1E6 + ord(c) - ord("A")) for c in country)
 
@@ -178,7 +137,7 @@ class EnglishLocale(BaseModelWithoutExtraKeys):
         """Check if language uses right-to-left text direction.
 
         Returns:
-            True if language is RTL (Arabic, Hebrew, Persian, Urdu, etc.)
+            True if language is RTL. None of the built-in languages are.
         """
-        rtl_languages = {"arabic", "hebrew", "persian"}
+        rtl_languages: set[str] = set()
         return self.language in rtl_languages

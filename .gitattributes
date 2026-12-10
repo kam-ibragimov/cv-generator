@@ -1,0 +1,3 @@
+# Scripts need the line endings of the system they run on
+*.sh text eol=lf
+*.bat text eol=crlf

@@ -37,7 +37,10 @@ def run(args: list[str], **kwargs) -> subprocess.CompletedProcess[str]:
 def test_rendercv_renders_pdf_offline(tmp_path: pathlib.Path) -> None:
     """Build wheel, install in isolated venv, render PDF without network."""
     dist_dir = tmp_path / "dist"
-    run(["uv", "build", "--wheel", "--out-dir", str(dist_dir)], cwd=PROJECT_ROOT)
+    run(
+        [sys.executable, "-m", "pip", "wheel", "--no-deps", "-w", str(dist_dir), "."],
+        cwd=PROJECT_ROOT,
+    )
 
     wheel = next(dist_dir.glob("rendercv-*.whl"))
     venv_dir = tmp_path / "venv"
@@ -46,8 +49,8 @@ def test_rendercv_renders_pdf_offline(tmp_path: pathlib.Path) -> None:
     else:
         venv_python = venv_dir / "bin" / "python"
 
-    run(["uv", "venv", str(venv_dir), "--python", sys.executable])
-    run(["uv", "pip", "install", "--python", str(venv_python), f"{wheel}[full]"])
+    run([sys.executable, "-m", "venv", str(venv_dir)])
+    run([str(venv_python), "-m", "pip", "install", f"{wheel}[full]"])
 
     (tmp_path / "cv.yaml").write_text(
         "cv:\n  name: Test\n  sections:\n    S:\n      - bullet: hi\n",

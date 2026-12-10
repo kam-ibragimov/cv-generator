@@ -116,7 +116,7 @@ def test_validate_defaults_against_base(
 @pytest.mark.parametrize(
     ("variant_name", "suffix", "expected_class_name"),
     [
-        pytest.param("turkish", "Locale", "TurkishLocale", id="simple_name"),
+        pytest.param("russian", "Locale", "RussianLocale", id="simple_name"),
         pytest.param(
             "sb2nov", "Theme", "Sb2novTheme", id="name_with_numbers_lowercase"
         ),
@@ -509,7 +509,7 @@ class TestCreateVariantPydanticModel:
     @pytest.mark.parametrize(
         ("variant_name", "suffix", "expected_name"),
         [
-            pytest.param("turkish", "Locale", "TurkishLocale", id="turkish_locale"),
+            pytest.param("russian", "Locale", "RussianLocale", id="russian_locale"),
             pytest.param("sb2nov", "Theme", "Sb2novTheme", id="sb2nov_theme"),
             pytest.param(
                 "my_custom_name", "Type", "MyCustomNameType", id="custom_name_type"
@@ -723,9 +723,9 @@ class TestCreateVariantPydanticModel:
                 "language",
                 str,
                 "english",
-                "turkish",
+                "russian",
                 "The language of the locale. The default value is `english`.",
-                "The language of the locale. The default value is `turkish`.",
+                "The language of the locale. The default value is `russian`.",
                 id="string_field",
             ),
             pytest.param(
@@ -1064,8 +1064,8 @@ class TestUpdateDescriptionWithNewDefault:
             pytest.param(
                 "The language of the locale. The default value is `english`.",
                 "english",
-                "turkish",
-                "The language of the locale. The default value is `turkish`.",
+                "russian",
+                "The language of the locale. The default value is `russian`.",
                 id="string_replacement",
             ),
             pytest.param(

@@ -194,8 +194,8 @@ class TestCliCommandRender:
             ("design", "design:\n  theme: moderncv\n", "Fontin"),
             (
                 "locale",
-                "locale:\n  language: turkish\n",
-                'locale-catalog-language: "tr"',
+                "locale:\n  language: russian\n",
+                'locale-catalog-language: "ru"',
             ),
             ("settings", "settings:\n  current_date: 1999-01-15\n", "Jan 1999"),
         ],
@@ -215,7 +215,7 @@ class TestCliCommandRender:
         cli_command_render(input_file_name=input_file, **arguments)
 
         typst_file = input_file.parent / "rendercv_output" / "John_Doe_CV.typ"
-        assert expected_in_output in typst_file.read_text()
+        assert expected_in_output in typst_file.read_text(encoding="utf-8")
 
     @pytest.mark.parametrize(
         ("render_command_field", "config_content", "expected_in_output"),
@@ -223,8 +223,8 @@ class TestCliCommandRender:
             ("design", "design:\n  theme: moderncv\n", "Fontin"),
             (
                 "locale",
-                "locale:\n  language: turkish\n",
-                'locale-catalog-language: "tr"',
+                "locale:\n  language: russian\n",
+                'locale-catalog-language: "ru"',
             ),
         ],
     )
@@ -255,4 +255,4 @@ class TestCliCommandRender:
         cli_command_render(input_file_name=input_file, **default_arguments)
 
         typst_file = tmp_path / "rendercv_output" / "John_Doe_CV.typ"
-        assert expected_in_output in typst_file.read_text()
+        assert expected_in_output in typst_file.read_text(encoding="utf-8")
