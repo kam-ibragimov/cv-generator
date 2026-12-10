@@ -165,9 +165,7 @@ class TestBuildRendercvDictionary:
             ("typst_path", "custom.typ"),
             ("pdf_path", "output.pdf"),
             ("markdown_path", "output.md"),
-            ("html_path", "output.html"),
             ("png_path", "output.png"),
-            ("dont_generate_html", True),
             ("dont_generate_markdown", True),
             ("dont_generate_pdf", True),
             ("dont_generate_png", True),
@@ -190,14 +188,14 @@ class TestBuildRendercvDictionary:
             yaml_input,
             pdf_path="output.pdf",
             typst_path="output.typ",
-            dont_generate_html=True,
+            dont_generate_png=True,
             dont_generate_markdown=True,
         )
 
         render_cmd = result["settings"]["render_command"]
         assert render_cmd["pdf_path"] == "output.pdf"
         assert render_cmd["typst_path"] == "output.typ"
-        assert render_cmd["dont_generate_html"] is True
+        assert render_cmd["dont_generate_png"] is True
         assert render_cmd["dont_generate_markdown"] is True
 
     def test_render_command_preserves_existing_settings(self):
@@ -544,7 +542,7 @@ class TestBuildRendercvModel:
         [
             {"pdf_path": "custom.pdf"},
             {"typst_path": "custom.typ", "markdown_path": "custom.md"},
-            {"dont_generate_html": True, "dont_generate_pdf": True},
+            {"dont_generate_png": True, "dont_generate_pdf": True},
             {
                 "pdf_path": "all.pdf",
                 "typst_path": "all.typ",
@@ -573,12 +571,12 @@ class TestBuildRendercvModel:
             main_yaml,
             locale_yaml_file=locale_yaml,
             pdf_path="output.pdf",
-            dont_generate_html=True,
+            dont_generate_png=True,
         )
 
         assert isinstance(model, RenderCVModel)
         assert model.settings.render_command.pdf_path.name == "output.pdf"
-        assert model.settings.render_command.dont_generate_html is True
+        assert model.settings.render_command.dont_generate_png is True
 
     @pytest.mark.parametrize(
         ("overrides", "expected_name"),
@@ -654,10 +652,8 @@ class TestBuildRendercvModel:
                         "typst_path": "rendercv_output/NAME_IN_SNAKE_CASE_CV.typ",
                         "pdf_path": "rendercv_output/NAME_IN_SNAKE_CASE_CV.pdf",
                         "markdown_path": "rendercv_output/NAME_IN_SNAKE_CASE_CV.md",
-                        "html_path": "rendercv_output/NAME_IN_SNAKE_CASE_CV.html",
                         "png_path": "rendercv_output/NAME_IN_SNAKE_CASE_CV.png",
                         "dont_generate_markdown": False,
-                        "dont_generate_html": False,
                         "dont_generate_typst": False,
                         "dont_generate_pdf": False,
                         "dont_generate_png": False,

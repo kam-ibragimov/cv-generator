@@ -166,7 +166,7 @@ class TestPlannedInputRelativePath:
         "relative_path",
         [
             pathlib.Path("output/result.pdf"),
-            pathlib.Path("../build/output.html"),
+            pathlib.Path("../build/output.png"),
             pathlib.Path("./generated/doc.md"),
         ],
     )

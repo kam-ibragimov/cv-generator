@@ -7,7 +7,6 @@ from typing import Literal, Unpack
 import jinja2
 
 from rendercv.exception import RenderCVUserError, RenderCVUserValidationError
-from rendercv.renderer.html import generate_html
 from rendercv.renderer.markdown import generate_markdown
 from rendercv.renderer.pdf_png import generate_pdf, generate_png
 from rendercv.renderer.typst import generate_typst
@@ -167,18 +166,11 @@ def run_rendercv(
             rendercv_model,
             typst_path,
         )
-        md_path = timed_step(
+        timed_step(
             "Generated Markdown",
             progress,
             generate_markdown,
             rendercv_model,
-        )
-        timed_step(
-            "Generated HTML",
-            progress,
-            generate_html,
-            rendercv_model,
-            md_path,
         )
         progress.finish_progress()
     except RenderCVUserError as e:

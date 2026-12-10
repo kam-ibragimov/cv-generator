@@ -50,7 +50,7 @@ classifiers = [
 # RenderCV depends on these packages. They are installed automatically when RenderCV is installed:
 dependencies = [
   "Jinja2>=3.1.6",  # Generate Typst and Markdown files
-  "markdown>=3.10.2",  # Convert Markdown to HTML
+  "markdown>=3.10.2",  # Parse Markdown in YAML fields
   "phonenumbers>=9.0.24",  # Validate phone numbers
   "pydantic-extra-types>=2.11.0",  # Validate extra types
   "pydantic[email]>=2.12.5",  # Validate and parse input files

@@ -7,7 +7,6 @@ import jinja2
 
 from rendercv.schema.models.rendercv_model import RenderCVModel
 
-from .markdown_parser import markdown_to_html
 from .model_processor import download_photo_from_url, process_model
 from .string_processor import clean_url
 
@@ -128,36 +127,8 @@ def render_full_template(
     return code
 
 
-def render_html(rendercv_model: RenderCVModel, markdown: str) -> str:
-    """Convert Markdown to HTML and wrap with full HTML template.
-
-    Why:
-        HTML output requires both content conversion (Markdown to HTML body) and
-        document structure (head, CSS, metadata). Separate function handles HTML-
-        specific workflow distinct from Typst/Markdown direct generation.
-
-    Example:
-        ```py
-        markdown_content = render_full_template(rendercv_model, "markdown")
-        html_document = render_html(rendercv_model, markdown_content)
-        # Returns complete HTML with <head>, CSS, and converted Markdown body
-        ```
-
-    Args:
-        rendercv_model: CV model for template context.
-        markdown: Markdown content to convert.
-
-    Returns:
-        Complete HTML document.
-    """
-    html_body = markdown_to_html(markdown)
-    return render_single_template(
-        "html", "Full.html", rendercv_model, html_body=html_body
-    )
-
-
 def render_single_template(
-    file_type: Literal["markdown", "typst", "html"],
+    file_type: Literal["markdown", "typst"],
     relative_template_path: str,
     rendercv_model: RenderCVModel,
     **kwargs,

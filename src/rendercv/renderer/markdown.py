@@ -11,7 +11,7 @@ def generate_markdown(rendercv_model: RenderCVModel) -> pathlib.Path | None:
 
     Why:
         Markdown provides human-readable CV format for version control and
-        web platforms. Acts as intermediate format for HTML generation.
+        web platforms.
 
     Args:
         rendercv_model: Validated CV model with content.

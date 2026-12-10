@@ -6,7 +6,6 @@ from hypothesis import strategies as st
 
 from rendercv.renderer.templater.markdown_parser import (
     escape_typst_characters,
-    markdown_to_html,
     markdown_to_typst,
 )
 
@@ -315,9 +314,3 @@ class TestMarkdownToTypst:
     def test_italic_produces_emph(self, word: str) -> None:
         result = markdown_to_typst(f"*{word}*")
         assert f"#emph[{word}]" in result
-
-
-def test_markdown_to_html():
-    assert (
-        markdown_to_html("Hello, **world**!") == "<p>Hello, <strong>world</strong>!</p>"
-    )

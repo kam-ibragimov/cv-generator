@@ -68,14 +68,6 @@ class RenderCommand(BaseModelWithoutExtraKeys):
             f"{file_path_placeholders_description}"
         ),
     )
-    html_path: PlannedPathRelativeToInput = pydantic.Field(
-        default=pathlib.Path("OUTPUT_FOLDER/NAME_IN_SNAKE_CASE_CV.html"),
-        description=(
-            "Output path for the HTML file, relative to the input YAML file. The"
-            " default value is `OUTPUT_FOLDER/NAME_IN_SNAKE_CASE_CV.html`.\n\n"
-            f"{file_path_placeholders_description}"
-        ),
-    )
     png_path: PlannedPathRelativeToInput = pydantic.Field(
         default=pathlib.Path("OUTPUT_FOLDER/NAME_IN_SNAKE_CASE_CV.png"),
         description=(
@@ -87,15 +79,7 @@ class RenderCommand(BaseModelWithoutExtraKeys):
     dont_generate_markdown: bool = pydantic.Field(
         default=False,
         title="Don't Generate Markdown",
-        description=(
-            "Skip Markdown generation. This also disables HTML generation. The default"
-            " value is `false`."
-        ),
-    )
-    dont_generate_html: bool = pydantic.Field(
-        default=False,
-        title="Don't Generate HTML",
-        description="Skip HTML generation. The default value is `false`.",
+        description="Skip Markdown generation. The default value is `false`.",
     )
     dont_generate_typst: bool = pydantic.Field(
         default=False,

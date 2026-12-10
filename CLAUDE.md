@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A personal fork of [RenderCV](https://github.com/rendercv/rendercv) 2.8, a CV builder: users write CVs in YAML and get a PDF and Markdown. The package and the command are still named `rendercv`.
 
 - For personal use, developed occasionally. Keep the tooling simple: no CI, Docker, or docs site.
-- Built-in languages are English and Russian only.
+- Built-in languages are English and Russian only. HTML output was removed on purpose.
 - `README.md` has an English and a Russian version. Update both.
 - Keep all `LICENSE` files and the attribution to the original project.
 - `my_cv/` (personal CVs) and `tasks/` (plans and notes, in Russian) are ignored by Git. Never put personal data from them into tracked files.
@@ -73,7 +73,6 @@ src/rendercv/
       markdown_parser.py        # Markdown → Typst conversion
     typst.py                    # Typst source file generation
     pdf_png.py                  # PDF/PNG compilation
-    html.py                     # HTML output
     markdown.py                 # Markdown output
 ```
 

@@ -4,8 +4,8 @@
 
 ## English
 
-A command-line program that builds a CV from a YAML file. It produces PDF, PNG, Markdown,
-and HTML.
+A command-line program that builds a CV from a YAML file. It produces PDF, PNG, and
+Markdown.
 
 ### Origin
 
@@ -21,6 +21,7 @@ package and the command are still named `rendercv`, as in the original.
 Differences from the original:
 
 - only English and Russian are built in;
+- HTML output is removed;
 - `build.bat` and `build.sh` build all CVs in one run;
 - packages are installed with `pip` instead of `uv`;
 - the check for new RenderCV versions is removed;
@@ -30,7 +31,7 @@ Differences from the original:
 
 ```
 YAML → data validation → templates → Typst → PDF and PNG
-                                 └→ Markdown → HTML
+                                 └→ Markdown
 ```
 
 1. The program reads the YAML file and validates it. If the data contains an error, it
@@ -38,7 +39,7 @@ YAML → data validation → templates → Typst → PDF and PNG
 2. The data is inserted into Jinja2 templates according to the selected theme and
    language.
 3. The templates produce a [Typst](https://typst.app) document and a Markdown file.
-4. Typst creates the PDF and PNG files, and the Markdown is converted to HTML.
+4. Typst creates the PDF and PNG files.
 
 ### Installation
 
@@ -73,7 +74,7 @@ locale:
   language: russian
 ```
 
-The original commands are also available. They can produce PNG and HTML as well. Skip the
+The original commands are also available. They can produce PNG as well. Skip the
 first and third lines if you have already run the build:
 
 ```bash
@@ -143,7 +144,7 @@ duskmoon314 (Campbell He), [MIT License](src/rendercv/renderer/typst_fontawesome
 ## Русский
 
 Консольная программа, которая собирает резюме из YAML-файла. На выходе получаются PDF,
-PNG, Markdown и HTML.
+PNG и Markdown.
 
 ### Происхождение
 
@@ -159,6 +160,7 @@ PNG, Markdown и HTML.
 Отличия от оригинала:
 
 - встроены только английский и русский языки;
+- убрано создание HTML;
 - `build.bat` и `build.sh` собирают все резюме за один запуск;
 - пакеты ставятся через `pip`, а не через `uv`;
 - убрана проверка новых версий RenderCV;
@@ -168,14 +170,14 @@ PNG, Markdown и HTML.
 
 ```
 YAML → проверка данных → шаблоны → Typst → PDF и PNG
-                               └→ Markdown → HTML
+                               └→ Markdown
 ```
 
 1. Программа читает YAML-файл и проверяет его. Если в данных есть ошибка, она
    показывает, где именно.
 2. Данные подставляются в шаблоны Jinja2 с учётом выбранной темы и языка.
 3. Из шаблонов получаются документ [Typst](https://typst.app) и файл Markdown.
-4. Typst создаёт PDF и PNG, а Markdown преобразуется в HTML.
+4. Typst создаёт PDF и PNG.
 
 ### Установка
 
@@ -210,7 +212,7 @@ locale:
   language: russian
 ```
 
-Команды оригинала тоже работают. Они умеют создавать ещё PNG и HTML. Если сборка уже
+Команды оригинала тоже работают. Они умеют создавать ещё PNG. Если сборка уже
 запускалась, первую и третью строки пропустите:
 
 ```bash

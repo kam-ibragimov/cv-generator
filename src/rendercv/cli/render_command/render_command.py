@@ -98,17 +98,6 @@ def cli_command_render(
             ),
         ),
     ] = None,
-    html_path: Annotated[
-        pathlib.Path | None,
-        typer.Option(
-            "--html-path",
-            "-html",
-            help=(
-                "Save the generated HTML file to the specified path, relative to the"
-                " input file."
-            ),
-        ),
-    ] = None,
     png_path: Annotated[
         pathlib.Path | None,
         typer.Option(
@@ -125,18 +114,7 @@ def cli_command_render(
         typer.Option(
             "--dont-generate-markdown",
             "-nomd",
-            help=(
-                "If provided, the Markdown file will not be generated. Disabling"
-                " Markdown generation implicitly disables HTML."
-            ),
-        ),
-    ] = None,
-    dont_generate_html: Annotated[
-        bool | None,
-        typer.Option(
-            "--dont-generate-html",
-            "-nohtml",
-            help="If provided, the HTML file will not be generated.",
+            help="If provided, the Markdown file will not be generated.",
         ),
     ] = None,
     dont_generate_typst: Annotated[
@@ -217,10 +195,8 @@ def cli_command_render(
         "typst_path": typst_path,
         "pdf_path": pdf_path,
         "markdown_path": markdown_path,
-        "html_path": html_path,
         "png_path": png_path,
         "dont_generate_typst": dont_generate_typst,
-        "dont_generate_html": dont_generate_html,
         "dont_generate_markdown": dont_generate_markdown,
         "dont_generate_pdf": dont_generate_pdf,
         "dont_generate_png": dont_generate_png,

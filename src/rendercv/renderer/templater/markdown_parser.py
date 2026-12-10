@@ -195,15 +195,3 @@ def markdown_to_typst(markdown_string: str) -> str:
             result_parts.append(md.convert(lines[i]))
             i += 1
     return "\n".join(result_parts)
-
-
-def markdown_to_html(markdown_string: str) -> str:
-    """Convert Markdown string to HTML using python-markdown library.
-
-    Args:
-        markdown_string: Markdown content.
-
-    Returns:
-        HTML-formatted string.
-    """
-    return markdown.markdown(markdown_string)
