@@ -120,10 +120,34 @@ locale:
   language: english
 ```
 
-Built-in themes: `classic`, `ember`, `engineeringclassic`, `engineeringresumes`,
-`harvard`, `ink`, `moderncv`, `opal`, `sb2nov`. Sample YAML and PDF files for each theme
-are in the [examples](examples) folder. The `moderncv` and `opal` fonts have no Cyrillic
-letters, so these themes do not suit CVs in Russian.
+### Choosing a theme
+
+The theme is set in the `design` block of the YAML file:
+
+```yaml
+design:
+  theme: classic
+```
+
+Replace `classic` with another name from the table, save the file, and run the build again.
+
+| Theme | Look | Sample |
+|---|---|---|
+| `classic` | Blue headings with a line | [PDF](examples/John_Doe_ClassicTheme_CV.pdf) |
+| `engineeringclassic` | Thin blue headings with a line | [PDF](examples/John_Doe_EngineeringclassicTheme_CV.pdf) |
+| `ember` | Red centered headings | [PDF](examples/John_Doe_EmberTheme_CV.pdf) |
+| `ink` | Purple headings, compact text | [PDF](examples/John_Doe_InkTheme_CV.pdf) |
+| `harvard` | Black and white, centered headings | [PDF](examples/John_Doe_HarvardTheme_CV.pdf) |
+| `engineeringresumes` | Black and white, headings with a line | [PDF](examples/John_Doe_EngineeringresumesTheme_CV.pdf) |
+| `sb2nov` | Black and white, with italics | [PDF](examples/John_Doe_Sb2novTheme_CV.pdf) |
+| `moderncv` | Blue bars and dates on the left | [PDF](examples/John_Doe_ModerncvTheme_CV.pdf) |
+| `opal` | Green centered headings | [PDF](examples/John_Doe_OpalTheme_CV.pdf) |
+
+The `moderncv` and `opal` fonts have no Cyrillic letters, so these themes do not suit CVs in
+Russian.
+
+To compare themes, put several copies of your file in `my_cv`, for example `cv_classic.yaml`
+and `cv_ink.yaml`, and set a different theme in each. One run builds them all.
 
 ### Tests
 
@@ -260,10 +284,35 @@ locale:
   language: english
 ```
 
-Встроенные темы: `classic`, `ember`, `engineeringclassic`, `engineeringresumes`,
-`harvard`, `ink`, `moderncv`, `opal`, `sb2nov`. Примеры YAML и PDF для каждой лежат в
-папке [examples](examples). В шрифтах тем `moderncv` и `opal` нет кириллицы, поэтому для
-резюме на русском они не подходят.
+### Выбор темы
+
+Тема оформления задаётся в блоке `design` YAML-файла:
+
+```yaml
+design:
+  theme: classic
+```
+
+Замените `classic` на другое название из таблицы, сохраните файл и снова запустите сборку.
+
+| Тема | Как выглядит | Образец |
+|---|---|---|
+| `classic` | Синие заголовки с линией | [PDF](examples/John_Doe_ClassicTheme_CV.pdf) |
+| `engineeringclassic` | Тонкие синие заголовки с линией | [PDF](examples/John_Doe_EngineeringclassicTheme_CV.pdf) |
+| `ember` | Красные заголовки по центру | [PDF](examples/John_Doe_EmberTheme_CV.pdf) |
+| `ink` | Фиолетовые заголовки, плотный текст | [PDF](examples/John_Doe_InkTheme_CV.pdf) |
+| `harvard` | Чёрно-белая, заголовки по центру | [PDF](examples/John_Doe_HarvardTheme_CV.pdf) |
+| `engineeringresumes` | Чёрно-белая, заголовки с линией | [PDF](examples/John_Doe_EngineeringresumesTheme_CV.pdf) |
+| `sb2nov` | Чёрно-белая, с курсивом | [PDF](examples/John_Doe_Sb2novTheme_CV.pdf) |
+| `moderncv` | Синие полосы и даты слева | [PDF](examples/John_Doe_ModerncvTheme_CV.pdf) |
+| `opal` | Зелёные заголовки по центру | [PDF](examples/John_Doe_OpalTheme_CV.pdf) |
+
+В шрифтах тем `moderncv` и `opal` нет кириллицы, поэтому для резюме на русском они не
+подходят.
+
+Чтобы сравнить темы, положите в `my_cv` несколько копий своего файла, например
+`cv_classic.yaml` и `cv_ink.yaml`, и укажите в каждой свою тему. Все они соберутся за один
+запуск.
 
 ### Тесты
 
