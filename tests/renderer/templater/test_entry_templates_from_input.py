@@ -9,6 +9,7 @@ from hypothesis import strategies as st
 from rendercv.exception import RenderCVInternalError
 from rendercv.renderer.templater.entry_templates_from_input import (
     clean_trailing_parts,
+    emphasize_paragraphs_separately,
     process_authors,
     process_date,
     process_doi,
@@ -318,7 +319,38 @@ class TestRenderEntryTemplates:
             current_date=Date(2024, 1, 1),
         )
 
-        assert "Бакалавр в Информатика" in entry.main_column  # ty: ignore[unresolved-attribute]
+        assert "Бакалавр, Информатика" in entry.main_column  # ty: ignore[unresolved-attribute]
+
+    @pytest.mark.parametrize("language", ["english", "russian"])
+    @pytest.mark.parametrize(
+        ("degree", "area", "expected"),
+        [
+            (None, "Physics", "**MIT**\n*Physics*"),
+            ("BS", "", "**MIT**\n*BS*"),
+            (None, "", "**MIT**"),
+        ],
+    )
+    def test_keeps_formatting_around_incomplete_locale_phrase(
+        self, language, degree, area, expected
+    ):
+        entry = EducationEntry(
+            institution="MIT", area=area, degree=degree, date="2024-05"
+        )
+
+        entry = render_entry_templates(
+            entry,
+            templates=Templates(
+                education_entry=EducationEntryTemplate(
+                    main_column="**INSTITUTION**\n*DEGREE_WITH_AREA*",
+                    degree_column=None,
+                )
+            ),
+            locale=locale_adapter.validate_python({"language": language}),
+            show_time_span=False,
+            current_date=Date(2024, 1, 1),
+        )
+
+        assert entry.main_column == expected  # ty: ignore[unresolved-attribute]
 
     def test_substitutes_locale_phrase_with_reversed_word_order(self):
         entry = EducationEntry(
@@ -852,7 +884,7 @@ class TestRenderEntryTemplatesWithMissingDegree:
         assert "Computer Science" in main
         assert " in " not in main
 
-    def test_no_connector_word_in_russian_when_degree_is_none(self):
+    def test_no_extra_comma_in_russian_when_degree_is_none(self):
         entry = EducationEntry(
             institution="МГУ",
             area="Информатика",
@@ -875,8 +907,7 @@ class TestRenderEntryTemplatesWithMissingDegree:
         )
 
         main = entry.main_column  # ty: ignore[unresolved-attribute]
-        assert "Информатика" in main
-        assert " в " not in main
+        assert main.strip() == "**МГУ**, Информатика"
 
     def test_no_connector_word_when_area_is_empty(self):
         entry = EducationEntry(
@@ -904,3 +935,21 @@ class TestRenderEntryTemplatesWithMissingDegree:
         main = entry.main_column  # ty: ignore[unresolved-attribute]
         assert "PhD" in main
         assert " in " not in main
+
+
+@pytest.mark.parametrize(
+    ("text", "value", "expected"),
+    [
+        (
+            "*2020 – 2021\n\n1 year*",
+            "2020 – 2021\n\n1 year",
+            "*2020 – 2021*\n\n*1 year*",
+        ),
+        ("**A\n\nB**", "A\n\nB", "**A**\n\n**B**"),
+        ("*Paris*\nA\n\nB", "A\n\nB", "*Paris*\nA\n\nB"),
+        ("*2020 – 2021*", "2020 – 2021", "*2020 – 2021*"),
+        ("*Paris*", "", "*Paris*"),
+    ],
+)
+def test_emphasize_paragraphs_separately(text, value, expected):
+    assert emphasize_paragraphs_separately(text, value) == expected

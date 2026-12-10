@@ -191,6 +191,43 @@ def format_single_date(
     return date_string
 
 
+def choose_plural_form(
+    number: int, *, one: str, few: str, many: str, locale: Locale
+) -> str:
+    """Choose the form of a word that agrees with a number.
+
+    Why:
+        English has two forms (1 year, 5 years), but Russian has three (1 год,
+        2 года, 5 лет), and the choice depends on the last digits of the number.
+
+    Example:
+        ```py
+        choose_plural_form(22, one="год", few="года", many="лет", locale=russian_locale)
+        # Returns: "года"
+        ```
+
+    Args:
+        number: Number the word follows.
+        one: Form for one (год).
+        few: Form for a few (года). Only used in Russian.
+        many: Form for many (лет).
+        locale: Locale whose language determines the rule.
+
+    Returns:
+        Form that agrees with the number.
+    """
+    if locale.language != "russian":
+        return one if number == 1 else many
+
+    if number % 100 in range(11, 15):
+        return many
+    if number % 10 == 1:
+        return one
+    if number % 10 in range(2, 5):
+        return few
+    return many
+
+
 def compute_time_span_string(
     start_date: str | int,
     end_date: str | int,
@@ -234,18 +271,17 @@ def compute_time_span_string(
         start_year = get_date_object(start_date, current_date).year
         end_year = get_date_object(end_date, current_date).year
 
-        time_span_in_years = end_year - start_year
-
-        if time_span_in_years < 2:
-            how_many_years = "1"
-            locale_years = locale.year
-        else:
-            how_many_years = str(time_span_in_years)
-            locale_years = locale.years
+        how_many_years = max(end_year - start_year, 1)
 
         placeholders: dict[str, str] = {
-            "HOW_MANY_YEARS": how_many_years,
-            "YEARS": locale_years,
+            "HOW_MANY_YEARS": str(how_many_years),
+            "YEARS": choose_plural_form(
+                how_many_years,
+                one=locale.year,
+                few=locale.years_few,
+                many=locale.years,
+                locale=locale,
+            ),
             "HOW_MANY_MONTHS": "",
             "MONTHS": "",
         }
@@ -267,32 +303,31 @@ def compute_time_span_string(
     how_many_years += how_many_months // 12
     how_many_months %= 12
 
-    # Format the number of years and months between start_date and end_date:
-    if how_many_years == 0:
-        how_many_years = ""
-        locale_years = ""
-    elif how_many_years == 1:
-        how_many_years = "1"
-        locale_years = locale.year
-    else:
-        how_many_years = str(how_many_years)
-        locale_years = locale.years
-
-    # Format the number of months between start_date and end_date:
-    if how_many_months == 0:
-        how_many_months = ""
-        locale_months = ""
-    elif how_many_months == 1:
-        how_many_months = "1"
-        locale_months = locale.month
-    else:
-        how_many_months = str(how_many_months)
-        locale_months = locale.months
-
+    # Zero years or months are not displayed:
     placeholders = {
-        "HOW_MANY_YEARS": how_many_years,
-        "YEARS": locale_years,
-        "HOW_MANY_MONTHS": how_many_months,
-        "MONTHS": locale_months,
+        "HOW_MANY_YEARS": str(how_many_years) if how_many_years else "",
+        "YEARS": (
+            choose_plural_form(
+                how_many_years,
+                one=locale.year,
+                few=locale.years_few,
+                many=locale.years,
+                locale=locale,
+            )
+            if how_many_years
+            else ""
+        ),
+        "HOW_MANY_MONTHS": str(how_many_months) if how_many_months else "",
+        "MONTHS": (
+            choose_plural_form(
+                how_many_months,
+                one=locale.month,
+                few=locale.months_few,
+                many=locale.months,
+                locale=locale,
+            )
+            if how_many_months
+            else ""
+        ),
     }
     return substitute_placeholders(time_span_template, placeholders)

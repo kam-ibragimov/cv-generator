@@ -8,6 +8,7 @@ from hypothesis import strategies as st
 
 from rendercv.renderer.templater.date import (
     build_date_placeholders,
+    choose_plural_form,
     compute_time_span_string,
     date_object_to_string,
     format_date_range,
@@ -17,6 +18,7 @@ from rendercv.schema.models.cv.entries.bases.entry_with_complex_fields import (
     get_date_object,
 )
 from rendercv.schema.models.locale.english_locale import EnglishLocale
+from rendercv.schema.models.locale.locale import locale_adapter
 
 
 @st.composite
@@ -462,7 +464,74 @@ def test_format_date_range(
     assert result == expected
 
 
+class TestChoosePluralForm:
+    @pytest.mark.parametrize(
+        ("number", "expected"),
+        [
+            (1, "год"),
+            (2, "года"),
+            (4, "года"),
+            (5, "лет"),
+            (10, "лет"),
+            (11, "лет"),
+            (12, "лет"),
+            (14, "лет"),
+            (20, "лет"),
+            (21, "год"),
+            (22, "года"),
+            (25, "лет"),
+            (111, "лет"),
+        ],
+    )
+    def test_russian_has_three_forms(self, number, expected):
+        locale = locale_adapter.validate_python({"language": "russian"})
+
+        result = choose_plural_form(
+            number, one="год", few="года", many="лет", locale=locale
+        )
+
+        assert result == expected
+
+    @pytest.mark.parametrize(
+        ("number", "expected"),
+        [(1, "year"), (2, "years"), (5, "years"), (21, "years")],
+    )
+    def test_english_has_two_forms(self, number, expected):
+        result = choose_plural_form(
+            number, one="year", few="unused", many="years", locale=EnglishLocale()
+        )
+
+        assert result == expected
+
+
 class TestComputeTimeSpanString:
+    @pytest.mark.parametrize(
+        ("start_date", "end_date", "expected"),
+        [
+            # Years only
+            (2020, 2021, "1 год"),
+            (2020, 2023, "3 года"),
+            (2000, 2011, "11 лет"),
+            (2000, 2021, "21 год"),
+            # Years and months
+            ("2020-01", "2020-01", "1 месяц"),
+            ("2020-01", "2020-03", "3 месяца"),
+            ("2020-01", "2020-05", "5 месяцев"),
+            ("2024-07", "present", "2 года 6 месяцев"),
+            ("2010-01", "2014-12", "5 лет"),
+        ],
+    )
+    def test_russian_time_spans(self, start_date, end_date, expected):
+        result = compute_time_span_string(
+            start_date,
+            end_date,
+            locale=locale_adapter.validate_python({"language": "russian"}),
+            current_date=Date(2026, 12, 10),
+            time_span_template="HOW_MANY_YEARS YEARS HOW_MANY_MONTHS MONTHS",
+        )
+
+        assert result == expected
+
     @pytest.mark.parametrize(
         (
             "start_date",

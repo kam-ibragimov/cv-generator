@@ -283,7 +283,7 @@ design:
   #   education_entry:
   #     main_column: |-
   #       **INSTITUTION**
-  #       *DEGREE* *in* *AREA*
+  #       *DEGREE_WITH_AREA*
   #       SUMMARY
   #       HIGHLIGHTS
   #     degree_column:
@@ -319,11 +319,19 @@ locale:
   # last_updated: Last updated in
   # month: month
   # months: months
+  # months_few: months
   # year: year
   # years: years
+  # years_few: years
   # present: present
   # phrases:
   #   degree_with_area: DEGREE in AREA
+  # markdown_header:
+  #   title: NAME's CV
+  #   phone: Phone
+  #   email: Email
+  #   location: Location
+  #   website: Website
   # month_abbreviations:
   #   - Jan
   #   - Feb

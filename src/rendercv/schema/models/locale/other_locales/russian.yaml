@@ -1,22 +1,30 @@
 # yaml-language-server: $schema=../../../../../../schema.json
 locale:
   language: russian
-  last_updated: Последнее обновление
+  last_updated: "Обновлено:"
   month: месяц
-  months: месяцы
+  months: месяцев
+  months_few: месяца
   year: год
   years: лет
-  present: настоящее время
+  years_few: года
+  present: наст. время
   phrases:
-    degree_with_area: "DEGREE в AREA"
+    degree_with_area: "DEGREE, AREA"
+  markdown_header:
+    title: NAME — резюме
+    phone: Телефон
+    email: Почта
+    location: Местоположение
+    website: Сайт
   month_abbreviations:
     - Янв
     - Фев
-    - Мар
+    - Март
     - Апр
     - Май
-    - Июн
-    - Июл
+    - Июнь
+    - Июль
     - Авг
     - Сен
     - Окт

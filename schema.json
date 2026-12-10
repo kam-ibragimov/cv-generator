@@ -664,6 +664,12 @@
           "title": "Months",
           "type": "string"
         },
+        "months_few": {
+          "default": "months",
+          "description": "Form of \"months\" after 2, 3, 4, 22, etc. Only used in Russian. The default value is `months`.",
+          "title": "Months Few",
+          "type": "string"
+        },
         "year": {
           "default": "year",
           "description": "Translation of \"year\" (singular). The default value is `year`.",
@@ -676,6 +682,12 @@
           "title": "Years",
           "type": "string"
         },
+        "years_few": {
+          "default": "years",
+          "description": "Form of \"years\" after 2, 3, 4, 22, etc. Only used in Russian. The default value is `years`.",
+          "title": "Years Few",
+          "type": "string"
+        },
         "present": {
           "default": "present",
           "description": "Translation of \"present\" for ongoing dates. The default value is `present`.",
@@ -685,6 +697,10 @@
         "phrases": {
           "$ref": "#/$defs/rendercv__schema__models__locale__english_locale__Phrases__1",
           "description": "Locale-specific phrases used in entry templates as placeholders."
+        },
+        "markdown_header": {
+          "$ref": "#/$defs/rendercv__schema__models__locale__english_locale__MarkdownHeader__1",
+          "description": "Title and contact labels at the top of the Markdown file."
         },
         "month_abbreviations": {
           "default": [
@@ -1590,8 +1606,8 @@
           "type": "string"
         },
         "last_updated": {
-          "default": "Последнее обновление",
-          "description": "Translation of \"Last updated in\". The default value is `Последнее обновление`.",
+          "default": "Обновлено:",
+          "description": "Translation of \"Last updated in\". The default value is `Обновлено:`.",
           "title": "Last Updated",
           "type": "string"
         },
@@ -1602,9 +1618,15 @@
           "type": "string"
         },
         "months": {
-          "default": "месяцы",
-          "description": "Translation of \"months\" (plural). The default value is `месяцы`.",
+          "default": "месяцев",
+          "description": "Translation of \"months\" (plural). The default value is `месяцев`.",
           "title": "Months",
+          "type": "string"
+        },
+        "months_few": {
+          "default": "месяца",
+          "description": "Form of \"months\" after 2, 3, 4, 22, etc. Only used in Russian. The default value is `месяца`.",
+          "title": "Months Few",
           "type": "string"
         },
         "year": {
@@ -1619,9 +1641,15 @@
           "title": "Years",
           "type": "string"
         },
+        "years_few": {
+          "default": "года",
+          "description": "Form of \"years\" after 2, 3, 4, 22, etc. Only used in Russian. The default value is `года`.",
+          "title": "Years Few",
+          "type": "string"
+        },
         "present": {
-          "default": "настоящее время",
-          "description": "Translation of \"present\" for ongoing dates. The default value is `настоящее время`.",
+          "default": "наст. время",
+          "description": "Translation of \"present\" for ongoing dates. The default value is `наст. время`.",
           "title": "Present",
           "type": "string"
         },
@@ -1629,15 +1657,19 @@
           "$ref": "#/$defs/rendercv__schema__models__locale__english_locale__Phrases__2",
           "description": "Locale-specific phrases used in entry templates as placeholders."
         },
+        "markdown_header": {
+          "$ref": "#/$defs/rendercv__schema__models__locale__english_locale__MarkdownHeader__2",
+          "description": "Title and contact labels at the top of the Markdown file."
+        },
         "month_abbreviations": {
           "default": [
             "Янв",
             "Фев",
-            "Мар",
+            "Март",
             "Апр",
             "Май",
-            "Июн",
-            "Июл",
+            "Июнь",
+            "Июль",
             "Авг",
             "Сен",
             "Окт",
@@ -3146,7 +3178,7 @@
       "additionalProperties": false,
       "properties": {
         "main_column": {
-          "default": "**INSTITUTION**\n*DEGREE* *in* *AREA*\nSUMMARY\nHIGHLIGHTS",
+          "default": "**INSTITUTION**\n*DEGREE_WITH_AREA*\nSUMMARY\nHIGHLIGHTS",
           "description": "Template for education entry main column. Available placeholders:\n- `INSTITUTION`: Institution name\n- `AREA`: Field of study/major\n- `DEGREE`: Degree type (e.g., BS, PhD)\n- `DEGREE_WITH_AREA`: Locale-aware phrase combining degree and area (e.g., 'BS in Computer Science')\n- `SUMMARY`: Summary text\n- `HIGHLIGHTS`: Bullet points list\n- `LOCATION`: Location text\n- `DATE`: Formatted date or date range\n\nYou can also add arbitrary keys to entries and use them as UPPERCASE placeholders.\n\nThe default value is `**INSTITUTION**, AREA\\nSUMMARY\\nHIGHLIGHTS`.",
           "title": "Main Column",
           "type": "string"
@@ -7199,6 +7231,80 @@
       ],
       "type": "string"
     },
+    "rendercv__schema__models__locale__english_locale__MarkdownHeader__1": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "default": "NAME's CV",
+          "description": "Title of the Markdown file. Available placeholders: NAME. The default value is `NAME's CV`.",
+          "title": "Title",
+          "type": "string"
+        },
+        "phone": {
+          "default": "Phone",
+          "description": "Label of the phone number. The default value is `Phone`.",
+          "title": "Phone",
+          "type": "string"
+        },
+        "email": {
+          "default": "Email",
+          "description": "Label of the email address. The default value is `Email`.",
+          "title": "Email",
+          "type": "string"
+        },
+        "location": {
+          "default": "Location",
+          "description": "Label of the location. The default value is `Location`.",
+          "title": "Location",
+          "type": "string"
+        },
+        "website": {
+          "default": "Website",
+          "description": "Label of the website. The default value is `Website`.",
+          "title": "Website",
+          "type": "string"
+        }
+      },
+      "title": "MarkdownHeader",
+      "type": "object"
+    },
+    "rendercv__schema__models__locale__english_locale__MarkdownHeader__2": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "default": "NAME — резюме",
+          "description": "Title of the Markdown file. Available placeholders: NAME. The default value is `NAME — резюме`.",
+          "title": "Title",
+          "type": "string"
+        },
+        "phone": {
+          "default": "Телефон",
+          "description": "Label of the phone number. The default value is `Телефон`.",
+          "title": "Phone",
+          "type": "string"
+        },
+        "email": {
+          "default": "Почта",
+          "description": "Label of the email address. The default value is `Почта`.",
+          "title": "Email",
+          "type": "string"
+        },
+        "location": {
+          "default": "Местоположение",
+          "description": "Label of the location. The default value is `Местоположение`.",
+          "title": "Location",
+          "type": "string"
+        },
+        "website": {
+          "default": "Сайт",
+          "description": "Label of the website. The default value is `Сайт`.",
+          "title": "Website",
+          "type": "string"
+        }
+      },
+      "title": "MarkdownHeader",
+      "type": "object"
+    },
     "rendercv__schema__models__locale__english_locale__Phrases__1": {
       "additionalProperties": false,
       "properties": {
@@ -7216,8 +7322,8 @@
       "additionalProperties": false,
       "properties": {
         "degree_with_area": {
-          "default": "DEGREE в AREA",
-          "description": "Template for combining degree and area in education entries. Available placeholders: DEGREE, AREA. The default value is `DEGREE в AREA`.",
+          "default": "DEGREE, AREA",
+          "description": "Template for combining degree and area in education entries. Available placeholders: DEGREE, AREA. The default value is `DEGREE, AREA`.",
           "title": "Degree With Area",
           "type": "string"
         }

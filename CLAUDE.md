@@ -104,7 +104,7 @@ Tests mirror the source structure: `src/rendercv/renderer/templater/date.py` →
 
 ## Common Changes
 
-- **Theme**: add a YAML file to `schema/models/design/other_themes/`. Then regenerate `schema.json`, `examples/`, and test references.
+- **Theme**: add a YAML file to `schema/models/design/other_themes/`. Then regenerate `schema.json`, `examples/`, and test references. `examples/Ivan_Ivanov_RU_CV.yaml` is written by hand; only its PDF is generated.
 - **Language**: add a YAML file to `schema/models/locale/other_locales/` and its codes to `language_iso_639_1` and `flag_emoji` in `english_locale.py`. Then regenerate `schema.json`.
 - **Social network**: edit `schema/models/cv/social_network.py` and `fontawesome_icons` in `renderer/templater/connections.py`. Then regenerate `schema.json`.
 - **Any model field**: regenerate `schema.json`.

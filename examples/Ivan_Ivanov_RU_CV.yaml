@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=../schema.json
+# Пример резюме на русском. Скопируйте файл в папку my_cv, замените данные на свои и
+# запустите build.bat (Windows) или sh build.sh (Linux). Все данные вымышлены.
+cv:
+  name: Иван Иванов
+  headline: Python-разработчик
+  location: Москва
+  email: ivan.ivanov@example.com
+  phone: "+7 999 123-45-67"
+  website: https://example.com
+  # photo: photo.jpg  # файл рядом с этим YAML
+  social_networks:
+    - network: GitHub
+      username: ivan-ivanov
+    - network: Telegram
+      username: ivan_ivanov
+  sections:
+    # Названия разделов и их порядок могут быть любыми
+    О себе:
+      - Разрабатываю серверные приложения на Python. Люблю простой код, тесты и понятную документацию.
+    Опыт работы:
+      - company: Ромашка
+        position: Ведущий разработчик
+        location: Москва
+        start_date: 2022-03
+        end_date: present  # работаю сейчас
+        highlights:
+          - Ускорил формирование отчётов **в 4 раза**
+          - Перевёл 12 сервисов на новую систему развёртывания
+          - Обучил двух младших разработчиков
+      - company: Лютик
+        position: Разработчик
+        location: Санкт-Петербург
+        start_date: 2019-09
+        end_date: 2022-02
+        highlights:
+          - Создал сервис уведомлений, который отправляет 100 000 сообщений в день
+          - Покрыл тестами расчёт скидок и сократил число ошибок
+    Образование:
+      - institution: Университет
+        area: Прикладная математика
+        degree: Бакалавр
+        location: Москва
+        start_date: 2015-09
+        end_date: 2019-06
+    Навыки:
+      - label: Программирование
+        details: Python, SQL, Bash
+      - label: Инструменты
+        details: PostgreSQL, Docker, Git
+    Языки:
+      - label: Русский
+        details: родной
+      - label: Английский
+        details: B2
+design:
+  # Темы moderncv и opal для русского не подходят: в их шрифтах нет кириллицы
+  theme: classic
+  page:
+    size: a4
+  header:
+    connections:
+      phone_number_format: international
+  sections:
+    # Разделы, где показывается срок, например «2 года 6 месяцев»
+    show_time_spans_in:
+      - Опыт работы
+  templates:
+    education_entry:
+      # Степень рядом со специальностью: в отдельную узкую колонку русское слово не входит
+      main_column: |-
+        **INSTITUTION**, DEGREE_WITH_AREA
+        SUMMARY
+        HIGHLIGHTS
+      degree_column: null
+locale:
+  language: russian
+settings:
+  pdf_title: NAME — резюме

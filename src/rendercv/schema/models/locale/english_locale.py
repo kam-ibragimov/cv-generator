@@ -18,6 +18,32 @@ class Phrases(BaseModelWithoutExtraKeys):
     )
 
 
+class MarkdownHeader(BaseModelWithoutExtraKeys):
+    title: str = pydantic.Field(
+        default="NAME's CV",
+        description=(
+            "Title of the Markdown file. Available placeholders: NAME. The default"
+            " value is `NAME's CV`."
+        ),
+    )
+    phone: str = pydantic.Field(
+        default="Phone",
+        description="Label of the phone number. The default value is `Phone`.",
+    )
+    email: str = pydantic.Field(
+        default="Email",
+        description="Label of the email address. The default value is `Email`.",
+    )
+    location: str = pydantic.Field(
+        default="Location",
+        description="Label of the location. The default value is `Location`.",
+    )
+    website: str = pydantic.Field(
+        default="Website",
+        description="Label of the website. The default value is `Website`.",
+    )
+
+
 class EnglishLocale(BaseModelWithoutExtraKeys):
     language: Literal["english"] = pydantic.Field(
         default="english",
@@ -37,6 +63,13 @@ class EnglishLocale(BaseModelWithoutExtraKeys):
         default="months",
         description='Translation of "months" (plural). The default value is `months`.',
     )
+    months_few: str = pydantic.Field(
+        default="months",
+        description=(
+            'Form of "months" after 2, 3, 4, 22, etc. Only used in Russian. The default'
+            " value is `months`."
+        ),
+    )
     year: str = pydantic.Field(
         default="year",
         description='Translation of "year" (singular). The default value is `year`.',
@@ -44,6 +77,13 @@ class EnglishLocale(BaseModelWithoutExtraKeys):
     years: str = pydantic.Field(
         default="years",
         description='Translation of "years" (plural). The default value is `years`.',
+    )
+    years_few: str = pydantic.Field(
+        default="years",
+        description=(
+            'Form of "years" after 2, 3, 4, 22, etc. Only used in Russian. The default'
+            " value is `years`."
+        ),
     )
     present: str = pydantic.Field(
         default="present",
@@ -55,6 +95,10 @@ class EnglishLocale(BaseModelWithoutExtraKeys):
     phrases: Phrases = pydantic.Field(
         default_factory=Phrases,
         description="Locale-specific phrases used in entry templates as placeholders.",
+    )
+    markdown_header: MarkdownHeader = pydantic.Field(
+        default_factory=MarkdownHeader,
+        description="Title and contact labels at the top of the Markdown file.",
     )
     # From https://web.library.yale.edu/cataloging/months
     month_abbreviations: Annotated[list[str], at.Len(min_length=12, max_length=12)] = (

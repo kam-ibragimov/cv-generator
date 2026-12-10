@@ -3,7 +3,11 @@ from pathlib import Path
 import pydantic
 import pytest
 
-from rendercv.schema.models.locale.english_locale import EnglishLocale, Phrases
+from rendercv.schema.models.locale.english_locale import (
+    EnglishLocale,
+    MarkdownHeader,
+    Phrases,
+)
 from rendercv.schema.models.locale.locale import available_locales, locale_adapter
 from rendercv.schema.yaml_reader import read_yaml
 
@@ -85,11 +89,9 @@ def test_all_locales_override_all_fields(yaml_file: Path):
     missing = expected_fields - actual_fields
     assert not missing, f"{yaml_file.stem}: missing top-level fields {sorted(missing)}"
 
-    # Check nested Phrases fields
-    phrases_data = locale_data.get("phrases", {})
-    expected_phrases_fields = set(Phrases.model_fields.keys())
-    actual_phrases_fields = set(phrases_data.keys())
-    missing_phrases = expected_phrases_fields - actual_phrases_fields
-    assert not missing_phrases, (
-        f"{yaml_file.stem}: missing phrases fields {sorted(missing_phrases)}"
-    )
+    # Check nested fields
+    for field, model in (("phrases", Phrases), ("markdown_header", MarkdownHeader)):
+        missing = set(model.model_fields.keys()) - set(locale_data[field].keys())
+        assert not missing, (
+            f"{yaml_file.stem}: missing {field} fields {sorted(missing)}"
+        )

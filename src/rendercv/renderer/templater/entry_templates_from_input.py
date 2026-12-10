@@ -140,13 +140,21 @@ def render_entry_templates[EntryType: Entry](
 
     # Expand locale phrases into templates by replacing phrase placeholders
     # (e.g., DEGREE_WITH_AREA) with their locale-specific template text
-    # (e.g., "DEGREE in AREA" for English, "DEGREE в AREA" for Russian).
+    # (e.g., "DEGREE in AREA" for English, "DEGREE, AREA" for Russian).
     # The sub-placeholders (DEGREE, AREA) remain as normal placeholders for the
-    # rest of the pipeline to handle, preserving identical behavior for English.
-    for phrase_name, phrase_template in locale.phrases.model_dump().items():
+    # rest of the pipeline to handle. Missing ones are removed from the phrase before
+    # it is inserted: removing them later would also remove only one of the formatting
+    # characters around the phrase (e.g., the first `*` of `*DEGREE in AREA*`).
+    phrases = remove_not_provided_placeholders(
+        locale.phrases.model_dump(), entry_fields
+    )
+    for phrase_name, phrase_template in phrases.items():
+        if not phrase_template.strip():
+            # Nothing is provided, so the phrase placeholder is removed as a whole below
+            continue
         phrase_placeholder = phrase_name.upper()
         entry_templates = {
-            key: template.replace(phrase_placeholder, phrase_template)
+            key: template.replace(phrase_placeholder, phrase_template.strip())
             for key, template in entry_templates.items()
         }
 
@@ -248,10 +256,48 @@ def render_entry_templates[EntryType: Entry](
         setattr(
             entry,
             template_name,
-            substitute_placeholders(template, entry_fields),
+            emphasize_paragraphs_separately(
+                substitute_placeholders(template, entry_fields),
+                entry_fields.get("DATE", ""),
+            ),
         )
 
     return entry
+
+
+def emphasize_paragraphs_separately(text: str, value: str) -> str:
+    """Repeat the emphasis around a multi-paragraph value for each paragraph.
+
+    Why:
+        A date with a time span has two paragraphs, but Markdown emphasis can't span
+        paragraphs. With a template like `*DATE*`, the asterisks would be displayed.
+
+    Example:
+        ```py
+        emphasize_paragraphs_separately(
+            "*Jan 2020 to Jan 2021\\n\\n1 year*", "Jan 2020 to Jan 2021\\n\\n1 year"
+        )
+        # Returns: "*Jan 2020 to Jan 2021*\\n\\n*1 year*"
+        ```
+
+    Args:
+        text: Text that may contain the value surrounded by asterisks.
+        value: Value that may have multiple paragraphs.
+
+    Returns:
+        Text with each paragraph of the value emphasized.
+    """
+    paragraphs = value.split("\n\n")
+    if len(paragraphs) == 1:
+        return text
+
+    return re.sub(
+        r"(\*+)" + re.escape(value) + r"\1",
+        lambda match: "\n\n".join(
+            f"{match.group(1)}{paragraph}{match.group(1)}" for paragraph in paragraphs
+        ),
+        text,
+    )
 
 
 def is_text_or_texts(value: object) -> TypeGuard[Iterable[str]]:

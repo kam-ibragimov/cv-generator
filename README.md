@@ -67,7 +67,8 @@ connection and about 200 MB of disk space.
 Files in `my_cv` are ignored by Git, so personal data does not end up in the repository.
 Keep your own backup of them.
 
-For Russian labels and dates, set the language in the YAML file:
+For a CV in Russian, start from `examples/Ivan_Ivanov_RU_CV.yaml`: it already has suitable
+settings. In other files, set the language for Russian labels and dates:
 
 ```yaml
 locale:
@@ -121,7 +122,8 @@ locale:
 
 Built-in themes: `classic`, `ember`, `engineeringclassic`, `engineeringresumes`,
 `harvard`, `ink`, `moderncv`, `opal`, `sb2nov`. Sample YAML and PDF files for each theme
-are in the [examples](examples) folder.
+are in the [examples](examples) folder. The `moderncv` and `opal` fonts have no Cyrillic
+letters, so these themes do not suit CVs in Russian.
 
 ### Tests
 
@@ -205,7 +207,8 @@ git clone https://github.com/kam-ibragimov/cv-generator.git
 Файлы из `my_cv` не попадают в Git, поэтому личные данные не окажутся в репозитории.
 Резервную копию храните отдельно.
 
-Для русских подписей и дат укажите язык в YAML-файле:
+Для резюме на русском возьмите `examples/Ivan_Ivanov_RU_CV.yaml`: в нём уже есть
+подходящие настройки. В других файлах для русских подписей и дат укажите язык:
 
 ```yaml
 locale:
@@ -259,7 +262,8 @@ locale:
 
 Встроенные темы: `classic`, `ember`, `engineeringclassic`, `engineeringresumes`,
 `harvard`, `ink`, `moderncv`, `opal`, `sb2nov`. Примеры YAML и PDF для каждой лежат в
-папке [examples](examples).
+папке [examples](examples). В шрифтах тем `moderncv` и `opal` нет кириллицы, поэтому для
+резюме на русском они не подходят.
 
 ### Тесты
 
