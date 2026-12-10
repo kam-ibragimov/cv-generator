@@ -98,17 +98,6 @@ def cli_command_render(
             ),
         ),
     ] = None,
-    png_path: Annotated[
-        pathlib.Path | None,
-        typer.Option(
-            "--png-path",
-            "-png",
-            help=(
-                "Save the generated PNG files to the specified path, relative to the"
-                " input file."
-            ),
-        ),
-    ] = None,
     dont_generate_markdown: Annotated[
         bool | None,
         typer.Option(
@@ -124,7 +113,7 @@ def cli_command_render(
             "-notyp",
             help=(
                 "If provided, the Typst file will not be generated. Disabling Typst"
-                " generation implicitly disables PDF and PNG."
+                " generation implicitly disables PDF."
             ),
         ),
     ] = None,
@@ -134,14 +123,6 @@ def cli_command_render(
             "--dont-generate-pdf",
             "-nopdf",
             help="If provided, the PDF file will not be generated.",
-        ),
-    ] = None,
-    dont_generate_png: Annotated[
-        bool | None,
-        typer.Option(
-            "--dont-generate-png",
-            "-nopng",
-            help="If provided, the PNG file will not be generated.",
         ),
     ] = None,
     watch: Annotated[
@@ -195,11 +176,9 @@ def cli_command_render(
         "typst_path": typst_path,
         "pdf_path": pdf_path,
         "markdown_path": markdown_path,
-        "png_path": png_path,
         "dont_generate_typst": dont_generate_typst,
         "dont_generate_markdown": dont_generate_markdown,
         "dont_generate_pdf": dont_generate_pdf,
-        "dont_generate_png": dont_generate_png,
         "overrides": parse_override_arguments(extra_data_model_override_arguments),
     }
 

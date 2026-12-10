@@ -32,7 +32,6 @@ for theme in available_themes:
             typst_path=temp_directory_path / f"{yaml_file_path.stem}.typ",
             pdf_path=examples_directory_path / f"{yaml_file_path.stem}.pdf",
             dont_generate_markdown=True,
-            dont_generate_png=True,
         )
 
 

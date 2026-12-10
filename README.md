@@ -4,7 +4,7 @@
 
 ## English
 
-A command-line program that builds a CV from a YAML file. It produces PDF, PNG, and
+A command-line program that builds a CV from a YAML file. It produces PDF and
 Markdown.
 
 ### Origin
@@ -21,7 +21,7 @@ package and the command are still named `rendercv`, as in the original.
 Differences from the original:
 
 - only English and Russian are built in;
-- HTML output is removed;
+- HTML and PNG output is removed;
 - `build.bat` and `build.sh` build all CVs in one run;
 - packages are installed with `pip` instead of `uv`;
 - the check for new RenderCV versions is removed;
@@ -30,7 +30,7 @@ Differences from the original:
 ### How it works
 
 ```
-YAML → data validation → templates → Typst → PDF and PNG
+YAML → data validation → templates → Typst → PDF
                                  └→ Markdown
 ```
 
@@ -39,7 +39,7 @@ YAML → data validation → templates → Typst → PDF and PNG
 2. The data is inserted into Jinja2 templates according to the selected theme and
    language.
 3. The templates produce a [Typst](https://typst.app) document and a Markdown file.
-4. Typst creates the PDF and PNG files.
+4. Typst creates the PDF.
 
 ### Installation
 
@@ -60,7 +60,7 @@ connection and about 200 MB of disk space.
    be several files, for example `cv_en.yaml` and `cv_ru.yaml`.
 2. Run the build:
    - Windows: double-click `build.bat`;
-   - Linux: run `./build.sh`.
+   - Linux: run `sh build.sh`.
 3. Find the PDF and Markdown files in `my_cv/output`, in a separate folder for each YAML
    file. The `.typ` file next to them is the source of the PDF.
 
@@ -74,8 +74,8 @@ locale:
   language: russian
 ```
 
-The original commands are also available. They can produce PNG as well. Skip the
-first and third lines if you have already run the build:
+The original commands are also available. Skip the first and third lines if you have
+already run the build:
 
 ```bash
 python -m venv .venv
@@ -143,8 +143,8 @@ duskmoon314 (Campbell He), [MIT License](src/rendercv/renderer/typst_fontawesome
 
 ## Русский
 
-Консольная программа, которая собирает резюме из YAML-файла. На выходе получаются PDF,
-PNG и Markdown.
+Консольная программа, которая собирает резюме из YAML-файла. На выходе получаются PDF
+и Markdown.
 
 ### Происхождение
 
@@ -160,7 +160,7 @@ PNG и Markdown.
 Отличия от оригинала:
 
 - встроены только английский и русский языки;
-- убрано создание HTML;
+- убрано создание HTML и PNG;
 - `build.bat` и `build.sh` собирают все резюме за один запуск;
 - пакеты ставятся через `pip`, а не через `uv`;
 - убрана проверка новых версий RenderCV;
@@ -169,7 +169,7 @@ PNG и Markdown.
 ### Как это работает
 
 ```
-YAML → проверка данных → шаблоны → Typst → PDF и PNG
+YAML → проверка данных → шаблоны → Typst → PDF
                                └→ Markdown
 ```
 
@@ -177,7 +177,7 @@ YAML → проверка данных → шаблоны → Typst → PDF и P
    показывает, где именно.
 2. Данные подставляются в шаблоны Jinja2 с учётом выбранной темы и языка.
 3. Из шаблонов получаются документ [Typst](https://typst.app) и файл Markdown.
-4. Typst создаёт PDF и PNG.
+4. Typst создаёт PDF.
 
 ### Установка
 
@@ -198,7 +198,7 @@ git clone https://github.com/kam-ibragimov/cv-generator.git
    Файлов может быть несколько, например `cv_en.yaml` и `cv_ru.yaml`.
 2. Запустите сборку:
    - Windows: двойной щелчок по `build.bat`;
-   - Linux: команда `./build.sh`.
+   - Linux: команда `sh build.sh`.
 3. Готовые PDF и Markdown появятся в `my_cv/output`, для каждого YAML-файла в своей папке.
    Файл `.typ` рядом с ними — исходник PDF.
 
@@ -212,8 +212,8 @@ locale:
   language: russian
 ```
 
-Команды оригинала тоже работают. Они умеют создавать ещё PNG. Если сборка уже
-запускалась, первую и третью строки пропустите:
+Команды оригинала тоже работают. Если сборка уже запускалась, первую и третью строки
+пропустите:
 
 ```bash
 python -m venv .venv

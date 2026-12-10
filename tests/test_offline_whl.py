@@ -58,7 +58,7 @@ def test_rendercv_renders_pdf_offline(tmp_path: pathlib.Path) -> None:
     )
 
     run(
-        [str(venv_python), "-m", "rendercv", "render", "cv.yaml", "-nomd", "-nopng"],
+        [str(venv_python), "-m", "rendercv", "render", "cv.yaml", "-nomd"],
         env=OFFLINE_ENV,
         cwd=tmp_path,
     )

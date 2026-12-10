@@ -48,7 +48,7 @@ for %%F in (my_cv\*.yaml my_cv\*.yml) do (
     set FOUND=1
     echo.
     echo === %%~nxF
-    "%VENV_PYTHON%" -m rendercv render "%%F" --output-folder "%CD%\my_cv\output\%%~nF" --dont-generate-png
+    "%VENV_PYTHON%" -m rendercv render "%%F" --output-folder "%CD%\my_cv\output\%%~nF"
     if errorlevel 1 set FAILED=1
 )
 

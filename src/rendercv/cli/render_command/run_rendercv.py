@@ -8,7 +8,7 @@ import jinja2
 
 from rendercv.exception import RenderCVUserError, RenderCVUserValidationError
 from rendercv.renderer.markdown import generate_markdown
-from rendercv.renderer.pdf_png import generate_pdf, generate_png
+from rendercv.renderer.pdf import generate_pdf
 from rendercv.renderer.typst import generate_typst
 from rendercv.schema.rendercv_model_builder import (
     BuildRendercvModelArguments,
@@ -29,7 +29,7 @@ def timed_step[T, **P](
     """Execute function, measure timing, and update progress panel with result.
 
     Why:
-        Each generation step (Typst, PDF, PNG) returns file paths. This wrapper
+        Each generation step (Typst, PDF, Markdown) returns a file path. This wrapper
         times execution and automatically displays results in progress panel.
 
     Example:
@@ -55,17 +55,9 @@ def timed_step[T, **P](
     end = time.perf_counter()
     timing_ms = f"{(end - start) * 1000:.0f}"
 
-    paths: list[pathlib.Path] = []
     if isinstance(result, pathlib.Path):
-        paths = [result]
-    elif isinstance(result, list) and result:
-        if len(result) > 1:
-            message = f"{message}s"
-        paths = [p for p in result if isinstance(p, pathlib.Path)]
-
-    if paths:
         progress_panel.update_progress(
-            time_took=timing_ms, message=message, paths=paths
+            time_took=timing_ms, message=message, paths=[result]
         )
 
     return result
@@ -156,13 +148,6 @@ def run_rendercv(
             "Generated PDF",
             progress,
             generate_pdf,
-            rendercv_model,
-            typst_path,
-        )
-        timed_step(
-            "Generated PNG",
-            progress,
-            generate_png,
             rendercv_model,
             typst_path,
         )

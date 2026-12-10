@@ -19,11 +19,9 @@ class TestCliCommandRender:
             "typst_path": None,
             "pdf_path": None,
             "markdown_path": None,
-            "png_path": None,
             "dont_generate_markdown": False,
             "dont_generate_typst": False,
             "dont_generate_pdf": False,
-            "dont_generate_png": False,
             "watch": False,
             "quiet": False,
             "yaml_field_override": None,
@@ -50,7 +48,6 @@ class TestCliCommandRender:
                 [
                     "John_Doe_CV.typ",
                     "John_Doe_CV.pdf",
-                    "John_Doe_CV_1.png",
                     "John_Doe_CV.md",
                 ],
                 [],
@@ -61,7 +58,6 @@ class TestCliCommandRender:
                 [
                     "John_Doe_CV.typ",
                     "John_Doe_CV.pdf",
-                    "John_Doe_CV_1.png",
                     "John_Doe_CV.md",
                 ],
                 [],
@@ -70,15 +66,15 @@ class TestCliCommandRender:
             (
                 False,
                 {"dont_generate_markdown": True},
-                ["John_Doe_CV.typ", "John_Doe_CV.pdf", "John_Doe_CV_1.png"],
+                ["John_Doe_CV.typ", "John_Doe_CV.pdf"],
                 ["John_Doe_CV.md"],
             ),
-            # dont_generate_typst: skips Typst, PDF, and PNG
+            # dont_generate_typst: skips Typst and PDF
             (
                 False,
                 {"dont_generate_typst": True},
                 ["John_Doe_CV.md"],
-                ["John_Doe_CV.typ", "John_Doe_CV.pdf", "John_Doe_CV_1.png"],
+                ["John_Doe_CV.typ", "John_Doe_CV.pdf"],
             ),
             # dont_generate_pdf: skips only PDF
             (
@@ -86,21 +82,9 @@ class TestCliCommandRender:
                 {"dont_generate_pdf": True},
                 [
                     "John_Doe_CV.typ",
-                    "John_Doe_CV_1.png",
                     "John_Doe_CV.md",
                 ],
                 ["John_Doe_CV.pdf"],
-            ),
-            # dont_generate_png: skips only PNG
-            (
-                False,
-                {"dont_generate_png": True},
-                [
-                    "John_Doe_CV.typ",
-                    "John_Doe_CV.pdf",
-                    "John_Doe_CV.md",
-                ],
-                ["John_Doe_CV_1.png"],
             ),
         ],
     )
@@ -123,7 +107,6 @@ class TestCliCommandRender:
             "typst_path": input_file.parent / "custom.typ",
             "pdf_path": input_file.parent / "custom.pdf",
             "markdown_path": input_file.parent / "custom.md",
-            "png_path": input_file.parent / "custom.png",
         }
 
         cli_command_render(
@@ -134,7 +117,6 @@ class TestCliCommandRender:
         assert (input_file.parent / "custom.typ").exists()
         assert (input_file.parent / "custom.pdf").exists()
         assert (input_file.parent / "custom.md").exists()
-        assert (input_file.parent / "custom_1.png").exists()
 
     def test_accepts_relative_input_file_path(self, input_file, default_arguments):
         cli_command_render(

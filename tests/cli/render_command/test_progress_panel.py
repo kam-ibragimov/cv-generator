@@ -76,10 +76,10 @@ class TestProgressPanelUpdateProgress:
 
     def test_handles_multiple_paths(self):
         panel = ProgressPanel(quiet=True)
-        path1 = pathlib.Path.cwd() / "page1.png"
-        path2 = pathlib.Path.cwd() / "page2.png"
+        path1 = pathlib.Path.cwd() / "output1.pdf"
+        path2 = pathlib.Path.cwd() / "output2.pdf"
 
-        panel.update_progress("250", "Generated PNG", [path1, path2])
+        panel.update_progress("250", "Generated files", [path1, path2])
 
         assert len(panel.completed_steps) == 1
         assert panel.completed_steps[0].paths == [path1, path2]
@@ -136,10 +136,10 @@ class TestProgressPanelPrintProgressPanel:
 
     def test_displays_step_with_multiple_paths(self):
         panel = ProgressPanel(quiet=True)
-        path1 = pathlib.Path.cwd() / "page1.png"
-        path2 = pathlib.Path.cwd() / "page2.png"
+        path1 = pathlib.Path.cwd() / "output1.pdf"
+        path2 = pathlib.Path.cwd() / "output2.pdf"
         panel.completed_steps.append(
-            CompletedStep("500", "Generated PNG", [path1, path2])
+            CompletedStep("500", "Generated files", [path1, path2])
         )
 
         panel.print_progress_panel("Rendering your CV...")

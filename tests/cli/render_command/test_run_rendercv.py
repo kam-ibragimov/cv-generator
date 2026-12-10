@@ -48,31 +48,6 @@ class TestTimedStep:
         assert len(progress.completed_steps) == 1
         assert progress.completed_steps[0].paths == [pathlib.Path.cwd() / "output.pdf"]
 
-    def test_handles_list_path_result(self):
-        def sample_func() -> list[pathlib.Path]:
-            return [pathlib.Path.cwd() / "page1.png", pathlib.Path.cwd() / "page2.png"]
-
-        progress = ProgressPanel(quiet=True)
-
-        result = timed_step("Generated PNG", progress, sample_func)
-
-        assert len(result) == 2
-        assert len(progress.completed_steps) == 1
-        assert progress.completed_steps[0].paths == [
-            pathlib.Path.cwd() / "page1.png",
-            pathlib.Path.cwd() / "page2.png",
-        ]
-
-    def test_pluralizes_message_for_multiple_paths(self):
-        def sample_func() -> list[pathlib.Path]:
-            return [pathlib.Path.cwd() / "page1.png", pathlib.Path.cwd() / "page2.png"]
-
-        progress = ProgressPanel(quiet=True)
-
-        timed_step("Generated PNG", progress, sample_func)
-
-        assert progress.completed_steps[0].message == "Generated PNGs"
-
     def test_passes_args_and_kwargs_to_function(self):
         def sample_func(a: int, b: int, c: int = 0) -> int:
             return a + b + c

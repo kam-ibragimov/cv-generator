@@ -57,8 +57,7 @@ for file in my_cv/*.yaml my_cv/*.yml; do
     name=$(basename "$file")
     printf '\n=== %s\n' "$name"
     "$venv/$bin/python" -m rendercv render "$file" \
-        --output-folder "$PWD/my_cv/output/${name%.*}" \
-        --dont-generate-png || failed=1
+        --output-folder "$PWD/my_cv/output/${name%.*}" || failed=1
 done
 
 if [ "$found" -eq 0 ]; then

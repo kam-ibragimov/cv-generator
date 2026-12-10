@@ -30,11 +30,9 @@ class BuildRendercvModelArguments(TypedDict, total=False):
     typst_path: pathlib.Path | str | None
     pdf_path: pathlib.Path | str | None
     markdown_path: pathlib.Path | str | None
-    png_path: pathlib.Path | str | None
     dont_generate_typst: bool | None
     dont_generate_markdown: bool | None
     dont_generate_pdf: bool | None
-    dont_generate_png: bool | None
     overrides: dict[str, str] | None
 
 
@@ -143,11 +141,9 @@ def build_rendercv_dictionary(
         "typst_path": kwargs.get("typst_path"),
         "pdf_path": kwargs.get("pdf_path"),
         "markdown_path": kwargs.get("markdown_path"),
-        "png_path": kwargs.get("png_path"),
         "dont_generate_typst": kwargs.get("dont_generate_typst"),
         "dont_generate_markdown": kwargs.get("dont_generate_markdown"),
         "dont_generate_pdf": kwargs.get("dont_generate_pdf"),
-        "dont_generate_png": kwargs.get("dont_generate_png"),
     }
 
     for key, value in render_overrides.items():

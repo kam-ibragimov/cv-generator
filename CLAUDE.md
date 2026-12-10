@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A personal fork of [RenderCV](https://github.com/rendercv/rendercv) 2.8, a CV builder: users write CVs in YAML and get a PDF and Markdown. The package and the command are still named `rendercv`.
 
 - For personal use, developed occasionally. Keep the tooling simple: no CI, Docker, or docs site.
-- Built-in languages are English and Russian only. HTML output was removed on purpose.
+- Built-in languages are English and Russian only. HTML and PNG output were removed on purpose. To check how a CV looks, read the PDF.
 - `README.md` has an English and a Russian version. Update both.
 - Keep all `LICENSE` files and the attribution to the original project.
 - `my_cv/` (personal CVs) and `tasks/` (plans and notes, in Russian) are ignored by Git. Never put personal data from them into tracked files.
@@ -21,7 +21,7 @@ YAML → (ruamel.yaml) → Python dict → (pydantic) → RenderCVModel → (jin
 1. **Parse**: `ruamel.yaml` reads YAML into Python dicts (`schema/yaml_reader.py`)
 2. **Validate**: `pydantic` validates into `RenderCVModel` (`schema/models/rendercv_model.py`)
 3. **Template**: `jinja2` renders Typst templates with model data (`renderer/templater/templater.py`)
-4. **Compile**: `typst` Python bindings compile `.typ` to PDF (`renderer/pdf_png.py`)
+4. **Compile**: `typst` Python bindings compile `.typ` to PDF (`renderer/pdf.py`)
 
 Markdown in YAML fields is converted to Typst syntax via the `markdown` library (`renderer/templater/markdown_parser.py`).
 
@@ -72,7 +72,7 @@ src/rendercv/
       templater.py              # Jinja2 rendering logic
       markdown_parser.py        # Markdown → Typst conversion
     typst.py                    # Typst source file generation
-    pdf_png.py                  # PDF/PNG compilation
+    pdf.py                      # PDF compilation
     markdown.py                 # Markdown output
 ```
 

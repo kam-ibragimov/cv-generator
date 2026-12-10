@@ -45,53 +45,6 @@ def generate_pdf(
     return pdf_path
 
 
-def generate_png(
-    rendercv_model: RenderCVModel, typst_path: pathlib.Path | None
-) -> list[pathlib.Path] | None:
-    """Compile Typst source to PNG images using typst-py compiler.
-
-    Why:
-        PNG format enables CV preview in web applications and README files.
-        Multi-page CVs produce multiple PNG files with sequential numbering.
-
-    Args:
-        rendercv_model: CV model for path resolution and photo handling.
-        typst_path: Path to Typst source file to compile.
-
-    Returns:
-        List of paths to generated PNG files, or None if generation disabled.
-    """
-    if rendercv_model.settings.render_command.dont_generate_png or typst_path is None:
-        return None
-    png_path = resolve_rendercv_file_path(
-        rendercv_model, rendercv_model.settings.render_command.png_path
-    )
-
-    pattern = f"{png_path.stem}_*.png"
-    for existing_png_file in png_path.parent.glob(pattern):
-        if existing_png_file.is_file():
-            existing_png_file.unlink()
-
-    typst_compiler = get_typst_compiler(
-        rendercv_model._input_file_path, typst_path.parent
-    )
-    copy_photo_next_to_typst_file(rendercv_model, typst_path)
-    png_files_bytes = typst_compiler.compile(input=typst_path, format="png")
-
-    if not isinstance(png_files_bytes, list):
-        png_files_bytes = [png_files_bytes]
-
-    png_files = []
-    for i, png_file_bytes in enumerate(png_files_bytes):
-        if png_file_bytes is None:
-            raise RenderCVInternalError("Typst compiler returned None for PNG bytes")
-        png_file = png_path.parent / (png_path.stem + f"_{i + 1}.png")
-        png_file.write_bytes(png_file_bytes)
-        png_files.append(png_file)
-
-    return png_files if png_files else None
-
-
 def copy_photo_next_to_typst_file(
     rendercv_model: RenderCVModel, typst_path: pathlib.Path
 ) -> None:

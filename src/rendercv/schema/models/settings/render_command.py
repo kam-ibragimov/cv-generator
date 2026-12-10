@@ -68,14 +68,6 @@ class RenderCommand(BaseModelWithoutExtraKeys):
             f"{file_path_placeholders_description}"
         ),
     )
-    png_path: PlannedPathRelativeToInput = pydantic.Field(
-        default=pathlib.Path("OUTPUT_FOLDER/NAME_IN_SNAKE_CASE_CV.png"),
-        description=(
-            "Output path for PNG files, relative to the input YAML file. The default"
-            " value is `OUTPUT_FOLDER/NAME_IN_SNAKE_CASE_CV.png`.\n\n"
-            f"{file_path_placeholders_description}"
-        ),
-    )
     dont_generate_markdown: bool = pydantic.Field(
         default=False,
         title="Don't Generate Markdown",
@@ -85,7 +77,7 @@ class RenderCommand(BaseModelWithoutExtraKeys):
         default=False,
         title="Don't Generate Typst",
         description=(
-            "Skip Typst generation. This also disables PDF and PNG generation. The"
+            "Skip Typst generation. This also disables PDF generation. The"
             " default value is `false`."
         ),
     )
@@ -93,9 +85,4 @@ class RenderCommand(BaseModelWithoutExtraKeys):
         default=False,
         title="Don't Generate PDF",
         description="Skip PDF generation. The default value is `false`.",
-    )
-    dont_generate_png: bool = pydantic.Field(
-        default=False,
-        title="Don't Generate PNG",
-        description="Skip PNG generation. The default value is `false`.",
     )
